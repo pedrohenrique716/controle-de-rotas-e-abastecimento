@@ -1832,7 +1832,11 @@ function refreshWhats(){
   var d = document.getElementById('wData').value || iso;
   var doDia = state.rotas.filter(function(r){ return r.data===d; });
   var km = doDia.reduce(function(s,r){ return s + routeKm(r); },0);
-  var linhas = doDia.map(function(r){ return '• ' + r.origem + ' → ' + r.destino + (r.motivo?' ('+r.motivo+')':''); }).join('\n') || '• Sem rotas nesta data';
+  var linhas = doDia.map(function(r){
+    var odo = (r.odometro_inicial==null && r.odometro_final==null) ? '' :
+      ' (odômetro ' + (r.odometro_inicial==null?'—':fmtNum(r.odometro_inicial)) + ' → ' + (r.odometro_final==null?'—':fmtNum(r.odometro_final)) + ')';
+    return '• ' + r.origem + ' → ' + r.destino + ' — ' + fmtNum(routeKm(r)) + ' km' + odo + (r.motivo?' • '+r.motivo:'');
+  }).join('\n') || '• Sem rotas nesta data';
   document.getElementById('wTexto').value = 'Controle de Rotas — ' + fmtDateBR(d) + '\n' + linhas + '\nTotal: ' + fmtNum(km) + ' km em ' + doDia.length + ' rota(s).';
 }
 function openWhats(){
