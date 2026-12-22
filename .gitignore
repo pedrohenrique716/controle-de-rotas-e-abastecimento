@@ -1,0 +1,24 @@
+# Chaves e segredos — nunca commitar
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+credentials*
+*secret*
+
+# Builds e binários
+*.apk
+*.aab
+*.dex
+build/
+out/
+.gradle/
+
+# Arquivos locais
+.DS_Store
+*.log
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*

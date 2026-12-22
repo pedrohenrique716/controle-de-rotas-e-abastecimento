@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<meta name="theme-color" content="#820AD1"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 64'%3E%3Crect width='72' height='64' rx='15' fill='%23820AD1'/%3E%3Cpath d='M17 54C27 54 29 45 22 37 15 29 12 24 18 16 23 9 32 10 37 17L48 34C54 42 52 50 44 49 52 48 55 40 52 32 50 25 54 18 58 14' fill='none' stroke='white' stroke-width='4.6' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='54' r='5.5' fill='white'/%3E%3Cpath d='M36 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 8-8Z' fill='white'/%3E%3Ccircle cx='36' cy='10' r='3.2' fill='%23820AD1'/%3E%3Cpath d='M50 4 68 8 57 21 54 13Z' fill='white'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<title>Controle de Rotas e abastecimento</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script>if(!window.supabase){var s=document.createElement("script");s.src="https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js";s.integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7";s.crossOrigin="anonymous";s.setAttribute("data-supabase-fallback","1");document.head.appendChild(s);}</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f8; --surface:#ffffff; --surface-2:#f7f5fa; --field:#f0f0f5;
+  --border:#ece7f2; --text:#191919; --muted:#6d6d7a; --accent:#820AD1; --accent-2:#820AD1;
+  --accent-hover:#6d08b3; --accent-soft:#f3e8fd; --accent-soft-2:#ead7fb; --green:#22c55e;
+  --purple-deep:#5c078f; --purple-dark:#47056e;
+  --danger:#d92d20; --ok:#0a8a4d; --warn-bg:#fdf0d3; --warn-text:#7a4b00;
+  --ok-bg:#e6f7ee; --ok-text:#067647; --info-bg:#f3e8fd; --info-text:#5c078f;
+  --radius:24px; --shadow:0 12px 32px rgba(130,10,209,.10),0 2px 8px rgba(17,17,17,.05);
+  --shadow-sm:0 6px 20px rgba(130,10,209,.07),0 1px 4px rgba(17,17,17,.04);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.glass{background:var(--surface);border:none;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.card{padding:24px;margin-bottom:16px}
+h1{font-size:29px;line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:800}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 16px;font-weight:800}
+h2::after{content:"";display:block;width:32px;height:4px;border-radius:99px;background:var(--accent);margin-top:8px}
+h3{font-size:16px;margin:0 0 14px;font-weight:800}
+p,li{font-size:15px;line-height:1.55;color:var(--muted)}
+strong{color:var(--text)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#ffffff;font-size:13px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#f5b544;box-shadow:0 0 0 4px rgba(245,181,68,.25)}.dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.28)}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.grid4{grid-template-columns:1fr 1fr}
+@media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}.grid4{grid-template-columns:repeat(4,1fr)}}
+label{font-size:13px;font-weight:700;color:var(--text);display:block;margin:14px 0 7px}
+.grid label:first-child,.grid>div>label{margin-top:0}
+input,select,textarea{width:100%;min-height:56px;padding:14px 16px;border-radius:16px;border:1.5px solid transparent;background:var(--field);color:var(--text);font:inherit;font-size:16px;font-weight:550;transition:border-color .15s,box-shadow .15s,background .15s}
+input::placeholder,textarea::placeholder{color:var(--muted);font-weight:500}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+input[readonly]{font-weight:800;color:var(--accent)}
+input[type="file"]{border:1.5px dashed #d8b4f5;background:var(--surface-2);font-size:14px;padding:12px 14px}
+textarea{min-height:112px;resize:vertical;line-height:1.55}
+button,.btn{min-height:56px;padding:15px 24px;border-radius:999px;border:1.5px solid transparent;background:var(--accent);color:#fff;font-weight:800;font:inherit;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(130,10,209,.28);transition:transform .12s,box-shadow .15s,background .15s;-webkit-tap-highlight-color:transparent}
+button:hover,.btn:hover{background:var(--accent-hover)}
+button:active,.btn:active{transform:scale(.98)}
+button.secondary,.btn.secondary{background:var(--accent-soft);color:var(--accent);border-color:transparent;box-shadow:none}
+button.secondary:hover,.btn.secondary:hover{background:var(--accent-soft-2)}
+button.danger{background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,var(--border));box-shadow:none}
+button.small{min-height:44px;padding:10px 16px;font-size:13.5px;border-radius:999px}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent) 0%,var(--purple-deep) 100%);border:none;border-radius:28px;color:#fff;padding:26px;box-shadow:0 18px 40px rgba(130,10,209,.35)}
+.hero h1{color:#fff}
+.hero .hero-sub{margin:6px 0 0;color:#ecd9fb;font-size:14.5px;font-weight:600}
+.hero-route{position:absolute;right:-14px;bottom:-10px;width:230px;opacity:.5;pointer-events:none}
+.hero-top{position:relative;display:flex;align-items:flex-start;gap:16px}
+.brand-mark{flex:0 0 auto;width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#9b30e8,var(--accent) 55%,var(--purple-deep));border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;box-shadow:0 12px 28px rgba(71,5,110,.45)}
+.brand-mark svg{width:52px;height:52px}
+.hero .row{position:relative}
+#signOutBtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none;margin-left:auto}
+#signOutBtn:hover{background:rgba(255,255,255,.24)}
+.kpi{padding:18px;border-radius:var(--radius)}
+.kpi-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;background:var(--accent-soft);color:var(--accent)}
+.kpi-ic svg{width:22px;height:22px}
+.kpi span{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.kpi b{font-size:27px;display:block;letter-spacing:-.02em;margin:5px 0 3px;font-weight:800;overflow-wrap:anywhere}
+.alert{padding:14px 16px;border-radius:16px;font-size:14.5px;line-height:1.5;margin:0 0 14px;border:1px solid var(--border);font-weight:600}
+.alert.warn{background:var(--warn-bg);color:var(--warn-text)}
+.alert.ok{background:var(--ok-bg);color:var(--ok-text)}
+.alert.info{background:var(--info-bg);color:var(--info-text)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.item{padding:16px;border-radius:20px;background:var(--surface-2);border:none;margin-bottom:10px}
+.item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.item b{font-size:16px;font-weight:800}
+.item p{margin:5px 0 12px;font-size:13.5px}
+.km-chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--purple-deep);font-size:13px;font-weight:800;white-space:nowrap}
+.money-chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--purple-deep);font-size:13px;font-weight:800;white-space:nowrap}
+.empty{border:1.5px dashed var(--border);border-radius:18px;padding:22px 16px;text-align:center;margin:0;font-weight:600}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;border-radius:28px;width:min(640px,calc(100vw - 20px));background:#ffffff;border:none;box-shadow:0 16px 44px rgba(92,7,143,.20),0 2px 10px rgba(17,17,17,.06)}
+.tabs button{background:transparent;color:#767686;border:none;box-shadow:none;white-space:normal;min-height:56px;min-width:0;padding:7px 2px;font-size:11.5px;font-weight:700;line-height:1.15;border-radius:19px;flex-direction:column;gap:3px}
+.tabs button svg{width:23px;height:23px}
+.tabs button:hover{background:#f7f0fd}
+.tabs button.active{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.section{display:none}.section.active{display:block;animation:sec-in .25s ease}
+@keyframes sec-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.small{font-size:13.5px;color:var(--muted);font-weight:600}
+hr{border:none;border-top:1px solid var(--border);margin:16px 0}
+@media(max-width:560px){
+  .wrap{padding-left:13px;padding-right:13px;padding-top:13px}
+  .card{padding:19px}
+  .hero{padding:20px;border-radius:24px}
+  .brand-mark{width:54px;height:54px;border-radius:17px}
+  .brand-mark svg{width:46px;height:46px}
+  h1{font-size:24px}
+  .kpi{padding:15px}.kpi b{font-size:21px}
+  .tabs button{font-size:10.5px}
+  .row>.btn,.row>button{flex:1 1 auto}
+  .hero-route{width:170px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section.active{animation:none}button,.btn{transition:none}}
+
+[hidden]{display:none!important}
+body.locked{overflow:hidden}
+.login-gate{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;padding:22px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;background:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px) 0 0/26px 26px,linear-gradient(165deg,var(--accent) 0%,var(--purple-deep) 68%,var(--purple-dark) 100%)}
+.login-wrap{width:min(430px,100%);margin:auto}
+.login-brand{text-align:center;color:#fff;margin-bottom:20px}
+.login-brand .brand-mark{width:92px;height:92px;border-radius:30px;margin:0 auto 18px}
+.login-brand .brand-mark svg{width:80px;height:80px}
+.login-brand h1{font-size:29px;color:#fff}
+.login-brand p{margin:7px 0 0;color:#ecd9fb;font-size:15px;font-weight:600}
+.login-card{padding:28px 26px 24px;border-radius:32px;background:#ffffff;box-shadow:0 24px 60px rgba(71,5,110,.45)}
+.login-msg{margin:0 0 6px;display:flex;align-items:center;gap:9px}
+.login-msg.error{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--danger);border-color:color-mix(in srgb,var(--danger) 38%,var(--border))}
+.login-msg.checking::before{content:"";flex:0 0 auto;width:16px;height:16px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--accent) 28%,transparent);border-top-color:var(--accent);animation:login-spin .8s linear infinite}
+@keyframes login-spin{to{transform:rotate(360deg)}}
+.login-card form>button{width:100%;margin-top:12px;min-height:58px;font-size:16.5px;border-radius:999px}
+.login-card form>button:first-of-type{margin-top:20px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:96px}
+.password-toggle{position:absolute;right:6px;top:6px;bottom:6px;height:auto;min-height:0;padding:7px 14px;font-size:13.5px;border-radius:999px;box-shadow:none;transition:none}
+.password-toggle:active{transform:scale(.97)}
+.login-help{text-align:center;margin:18px 0 0;line-height:1.55}
+.signature{text-align:center;margin:28px 0 6px;font-size:13.5px;color:var(--muted);font-weight:600}
+.signature strong{color:var(--accent);font-weight:800}
+.login-signature{text-align:center;margin:22px 0 0;font-size:13.5px;color:#f0dcff;font-weight:600}
+.login-signature strong{color:#ffffff;font-weight:800}
+@media(max-width:560px){.login-card{padding:24px 20px 20px}.login-brand h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.login-msg.checking::before{animation:none}}
+</style>
+</head>
+<body class="locked">
+<div id="loginGate" class="login-gate">
+  <div class="login-wrap">
+  <div class="login-brand">
+    <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 72 64" aria-hidden="true"><path d="M17 54C27 54 29 45 22 37 15 29 12 24 18 16 23 9 32 10 37 17L48 34C54 42 52 50 44 49 52 48 55 40 52 32 50 25 54 18 58 14" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round"/><circle cx="9" cy="54" r="5.5" fill="#ffffff"/><path d="M36 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 8-8Z" fill="#ffffff"/><circle cx="36" cy="10" r="3.2" fill="#820AD1"/><path d="M50 4 68 8 57 21 54 13Z" fill="#ffffff"/></svg></div>
+    <h1 id="loginTitle">Controle de Rotas e abastecimento</h1>
+    <p>Suas rotas, abastecimentos e fechamento em um só lugar.</p>
+  </div>
+  <main class="login-card glass" aria-labelledby="loginTitle">
+    <div id="loginMsg" class="alert info login-msg checking" role="status" aria-live="polite">Verificando se já existe uma sessão salva…</div>
+    <form id="loginForm" onsubmit="return submitLogin(event)" novalidate>
+      <label for="loginEmail">E-mail</label>
+      <input id="loginEmail" type="email" inputmode="email" placeholder="voce@email.com" autocomplete="email" disabled>
+      <label for="loginPass">Senha</label>
+      <div class="password-wrap">
+        <input id="loginPass" type="password" placeholder="Sua senha" autocomplete="current-password" disabled>
+        <button type="button" id="loginPassToggle" class="secondary password-toggle" onclick="toggleLoginPassword()" aria-pressed="false" disabled>Mostrar</button>
+      </div>
+      <button type="submit" id="loginBtn" disabled>Entrar</button>
+      <button type="button" id="loginSignUpBtn" class="secondary" onclick="signUp()" disabled>Criar conta</button>
+      <button type="button" id="loginRetryBtn" class="secondary" onclick="retryConnection()" hidden>Tentar novamente</button>
+    </form>
+    <p class="small login-help">Primeira vez aqui? Preencha e-mail e senha e toque em <strong>Criar conta</strong>. Depois, use o mesmo login em qualquer celular.</p>
+  </main>
+  <p class="login-signature">Desenvolvido por <strong>@pedrohenrique739</strong></p>
+  </div>
+</div>
+<div id="appShell" hidden inert aria-hidden="true">
+<div class="wrap">
+
+  <header class="glass card hero">
+    <svg class="hero-route" viewBox="0 0 230 120" fill="none" aria-hidden="true"><path d="M8 104C60 104 52 52 104 52s44-38 96-38" stroke="#e3b8ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.1 11"/><circle cx="8" cy="104" r="6" fill="#e3b8ff"/><path d="M200 2a13 13 0 0 1 13 13c0 10-13 21-13 21s-13-11-13-21A13 13 0 0 1 200 2Z" fill="#e3b8ff"/><circle cx="200" cy="15" r="5" fill="#820AD1"/></svg>
+    <div class="hero-top">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 72 64" aria-hidden="true"><path d="M17 54C27 54 29 45 22 37 15 29 12 24 18 16 23 9 32 10 37 17L48 34C54 42 52 50 44 49 52 48 55 40 52 32 50 25 54 18 58 14" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round"/><circle cx="9" cy="54" r="5.5" fill="#ffffff"/><path d="M36 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 8-8Z" fill="#ffffff"/><circle cx="36" cy="10" r="3.2" fill="#820AD1"/><path d="M50 4 68 8 57 21 54 13Z" fill="#ffffff"/></svg></div>
+      <div>
+        <h1>Controle de Rotas e abastecimento</h1>
+        <p class="hero-sub">Km, combustível e saldo do mês</p>
+      </div>
+      <button type="button" id="signOutBtn" class="small" onclick="signOut()">Sair</button>
+    </div>
+    <div class="row" style="margin-top:18px"><span class="badge"><span class="dot" id="statusDot"></span><span id="statusText">Conectando…</span></span></div>
+  </header>
+
+  <!-- APP -->
+  <section id="app">
+    <div id="alerts"></div>
+
+    <!-- DASHBOARD -->
+    <div class="section active" data-sec="dashboard">
+      <div class="grid grid4">
+        <div class="glass kpi"><div class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H15"/></svg></div><span>Km no mês</span><b id="kKm">0 km</b><span id="kRotas">0 rotas</span></div>
+        <div class="glass kpi"><div class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v4a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L19 5"/><path d="M8 7h4v4H8z"/></svg></div><span>Gasto com combustível</span><b id="kGasto">R$ 0,00</b><span id="kLitros">0 L no mês</span></div>
+        <div class="glass kpi"><div class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg></div><span>Saldo do adiantamento</span><b id="kSaldo">R$ 0,00</b><span>Adiantamento abaixo</span></div>
+        <div class="glass kpi"><div class="kpi-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5.5"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/><path d="M2.5 19h19"/></svg></div><span>Consumo / custo por km</span><b id="kConsumo">—</b><span id="kCustoKm">—</span></div>
+      </div>
+      <div class="glass card" style="margin-top:16px">
+        <h3 style="margin-top:0">Configuração rápida</h3>
+        <div class="grid grid3">
+          <div><label for="confMotorista">Motorista</label><input id="confMotorista" placeholder="Seu nome"></div>
+          <div><label for="confVeiculo">Veículo / Placa</label><input id="confVeiculo" placeholder="Ex.: Onix • ABC1D23"></div>
+          <div><label for="confAdiant">Adiantamento do mês (R$)</label><input id="confAdiant" type="number" step="0.01" placeholder="0,00"></div>
+        </div>
+        <div class="row" style="margin-top:12px"><button type="button" onclick="saveConfig()">Salvar configuração</button><span class="small" id="configMsg" role="status"></span>
+        <button type="button" class="secondary" onclick="exportJSON()">Exportar JSON</button>
+        <button type="button" class="secondary" onclick="exportCSV()">Exportar CSV</button>
+        <label class="btn secondary" style="cursor:pointer">Importar JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label></div>
+        <p class="small" id="importMsg" role="status"></p>
+      </div>
+    </div>
+
+    <!-- ROTAS -->
+    <div class="section" data-sec="rotas">
+      <div class="glass card">
+        <h2>Nova rota</h2>
+        <div class="grid grid2">
+          <div><label for="rData">Data</label><input id="rData" type="date"></div>
+          <div><label for="rMotivo">Motivo</label><select id="rMotivo"><option>Suporte Técnico</option><option>Manutenção</option><option>Entrega</option><option>Vistoria</option><option>Outro</option></select></div>
+          <div><label for="rOrigem">Origem</label><input id="rOrigem" list="locais" placeholder="Casa"><datalist id="locais"><option>Casa</option><option>SMTT</option><option>Terminal</option></datalist></div>
+          <div><label for="rDestino">Destino</label><input id="rDestino" list="locais" placeholder="SMTT"></div>
+          <div><label for="rOdoIni">Odômetro inicial</label><input id="rOdoIni" type="number" step="0.1" placeholder="Preenche sozinho com o último final"></div>
+          <div><label for="rOdoFim">Odômetro final</label><input id="rOdoFim" type="number" step="0.1" placeholder="Ex.: 57024"></div>
+        </div>
+        <label for="rObs">Observação</label><input id="rObs" placeholder="Opcional">
+        <label for="rFoto">Foto do odômetro</label><input id="rFoto" type="file" accept="image/*">
+        <div class="row" style="margin-top:14px"><button type="button" id="saveRotaBtn" onclick="addRota()">Salvar rota</button><span class="small" id="rotaMsg" role="status"></span></div>
+      </div>
+      <div class="glass card"><h2>Rotas salvas</h2><div id="listaRotas"><p>Nenhuma rota ainda.</p></div></div>
+    </div>
+
+    <!-- ABASTECIMENTO -->
+    <div class="section" data-sec="abastecimento">
+      <div class="glass card">
+        <h2>Novo abastecimento</h2>
+        <div class="grid grid2">
+          <div><label for="aData">Data</label><input id="aData" type="date"></div>
+          <div><label for="aPosto">Posto</label><input id="aPosto" placeholder="Nome do posto"></div>
+          <div><label for="aLitros">Litros</label><input id="aLitros" type="number" step="0.001" placeholder="Ex.: 10" oninput="calcAbast()"></div>
+          <div><label for="aValorLitro">Valor por litro (R$)</label><input id="aValorLitro" type="number" step="0.001" placeholder="Ex.: 7,29" oninput="calcAbast()"></div>
+          <div><label for="aTotal">Total (calculado)</label><input id="aTotal" readonly placeholder="R$ 0,00"></div>
+          <div><label for="aOdo">Odômetro</label><input id="aOdo" type="number" step="0.1" placeholder="Opcional"></div>
+        </div>
+        <label for="aFoto">Foto do cupom</label><input id="aFoto" type="file" accept="image/*">
+        <div class="row" style="margin-top:14px"><button type="button" id="saveAbastBtn" onclick="addAbast()">Salvar abastecimento</button><span class="small" id="abastMsg" role="status"></span></div>
+      </div>
+      <div class="glass card"><h2>Abastecimentos salvos</h2><div id="listaAbast"><p>Nenhum abastecimento ainda.</p></div></div>
+    </div>
+
+    <!-- FECHAMENTO -->
+    <div class="section" data-sec="fechamento">
+      <div class="glass card">
+        <h2>Fechamento mensal por motivo</h2>
+        <label for="fMes">Mês</label><input id="fMes" type="month">
+        <div id="fechamentoOut" style="margin-top:12px"></div>
+        <div class="row" style="margin-top:12px"><button type="button" onclick="renderFechamento()">Atualizar fechamento</button><button type="button" class="secondary" onclick="exportCSV()">Exportar CSV do mês</button></div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div class="section" data-sec="whatsapp">
+      <div class="glass card">
+        <h2>Mensagem para WhatsApp</h2>
+        <div class="grid grid2">
+          <div><label for="wData">Data do relatório</label><input id="wData" type="date"></div>
+          <div><label for="wDestino">Destino (DDD + número, só para abrir direto)</label><input id="wDestino" placeholder="Ex.: 5579999999999"></div>
+        </div>
+        <label for="wTexto">Prévia da mensagem</label><textarea id="wTexto" readonly></textarea>
+        <div class="row" style="margin-top:12px"><button type="button" onclick="refreshWhats()">Atualizar prévia</button><button type="button" onclick="openWhats()">Abrir no WhatsApp</button><button type="button" class="secondary" onclick="copyWhats()">Copiar mensagem</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="signature">Desenvolvido por <strong>@pedrohenrique739</strong></footer>
+</div>
+
+<nav class="tabs" aria-label="Navegação do app">
+  <button type="button" class="active" aria-selected="true" onclick="showSec('dashboard',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>Início</button>
+  <button type="button" aria-selected="false" onclick="showSec('rotas',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h6.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H15"/></svg>Rotas</button>
+  <button type="button" aria-selected="false" onclick="showSec('abastecimento',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v4a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L19 5"/><path d="M8 7h4v4H8z"/></svg>Abastecer</button>
+  <button type="button" aria-selected="false" onclick="showSec('fechamento',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Fechamento</button>
+  <button type="button" aria-selected="false" onclick="showSec('whatsapp',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M8.8 9.2c.4 3 3 5.6 6 6l1.7-1.7 2.3.9c-.2 1.4-1.3 2.2-2.8 2-4.9-.7-8.9-4.7-9.6-9.6-.2-1.5.6-2.6 2-2.8l.9 2.3-1.5 1.9Z" fill="currentColor" stroke="none"/></svg>WhatsApp</button>
+</nav>
+</div>
+
+<script>
+// ====== Configuração fixa do projeto Supabase ======
+var SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
+var SUPABASE_ANON_KEY = "SUA_CHAVE_PUBLICAVEL";
+// ======================================================
+
+var sb = null, currentUser = null, connectedSignature = '', loadPromise = null, loadUserId = '';
+var state = { rotas: [], abastecimentos: [], config: { motorista:"", veiculo:"", adiantamento:0, whatsapp:"" } };
+function localISO(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+var today = new Date(); var iso = localISO(today);
+document.getElementById('rData').value = iso; document.getElementById('aData').value = iso;
+document.getElementById('wData').value = iso; document.getElementById('fMes').value = iso.slice(0,7);
+
+function fmt(n){ return (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function routeKm(r){ if(r && r.km!=null && r.km!=='') return +r.km || 0; if(r && r.odometro_final!=null && r.odometro_inicial!=null) return (+r.odometro_final||0) - (+r.odometro_inicial||0); return 0; }
+function fuelTotal(a){ return a && a.valor_total!=null && a.valor_total!=='' ? +a.valor_total || 0 : ((+a.litros||0) * (+a.valor_litro||0)); }
+function clearState(){ state = { rotas: [], abastecimentos: [], config: { motorista:"", veiculo:"", adiantamento:0, whatsapp:"" } }; ['confMotorista','confVeiculo','confAdiant','wDestino'].forEach(function(id){ document.getElementById(id).value=''; }); renderAll(); }
+function showSec(name, btn){
+  if(!requireLogin()) return;
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.dataset.sec===name); });
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  if(btn){ btn.classList.add('active'); btn.setAttribute('aria-selected','true'); }
+  if(name==='whatsapp') refreshWhats(); if(name==='fechamento') renderFechamento();
+  document.getElementById('app').scrollIntoView({behavior:'smooth'});
+}
+function setStatus(on, txt){ document.getElementById('statusDot').className = 'dot'+(on?' on':''); document.getElementById('statusText').textContent = txt; }
+
+// ====== Trava de login: sem sessão válida, o app inteiro fica inacessível ======
+var loginEnabled = false, authLoading = false;
+function gateVisible(){ return !document.getElementById('loginGate').hidden; }
+function setLoginMessage(text, type){
+  var m = document.getElementById('loginMsg');
+  m.textContent = text;
+  m.className = 'alert login-msg ' + (type || 'info');
+}
+function applyLoginEnabled(){
+  var dis = !loginEnabled || authLoading;
+  ['loginEmail','loginPass','loginBtn','loginSignUpBtn','loginPassToggle'].forEach(function(id){
+    document.getElementById(id).disabled = dis;
+  });
+  document.getElementById('loginRetryBtn').disabled = authLoading;
+}
+function setLoginEnabled(enabled){ loginEnabled = enabled; applyLoginEnabled(); }
+function setAuthLoading(loading, action){
+  authLoading = loading;
+  document.getElementById('loginForm').setAttribute('aria-busy', loading ? 'true' : 'false');
+  document.getElementById('loginBtn').textContent = (loading && action !== 'signup') ? 'Entrando…' : 'Entrar';
+  document.getElementById('loginSignUpBtn').textContent = (loading && action === 'signup') ? 'Criando conta…' : 'Criar conta';
+  applyLoginEnabled();
+}
+function lockShell(){
+  document.body.classList.add('locked');
+  document.getElementById('loginGate').hidden = false;
+  var shell = document.getElementById('appShell');
+  shell.hidden = true; shell.inert = true; shell.setAttribute('aria-hidden','true');
+}
+function lockApp(message, type, showRetry, focusEmail){
+  lockShell();
+  setAuthLoading(false);
+  setLoginEnabled(true);
+  document.getElementById('loginRetryBtn').hidden = !showRetry;
+  if(message) setLoginMessage(message, type || 'info');
+  document.getElementById('loginPass').value = '';
+  if(focusEmail) document.getElementById('loginEmail').focus();
+}
+function setGateChecking(text){
+  lockShell();
+  setLoginEnabled(false);
+  document.getElementById('loginRetryBtn').hidden = true;
+  setLoginMessage(text || 'Verificando se já existe uma sessão salva…', 'info checking');
+}
+function unlockApp(user, focusApp){
+  if(!user) return;
+  currentUser = user;
+  document.body.classList.remove('locked');
+  document.getElementById('loginGate').hidden = true;
+  var shell = document.getElementById('appShell');
+  shell.hidden = false; shell.inert = false; shell.removeAttribute('aria-hidden');
+  document.getElementById('loginEmail').value = user.email || '';
+  document.getElementById('loginPass').value = '';
+  setAuthLoading(false);
+  setStatus(true, 'Conectado na nuvem como ' + user.email);
+  if(focusApp){
+    var h = document.querySelector('#appShell h1');
+    if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  }
+}
+function requireLogin(){
+  if(currentUser) return true;
+  lockApp('Entre com seu e-mail e senha para acessar o app.', 'warn');
+  return false;
+}
+function authErrorPT(error, action){
+  var msg = (error && error.message) ? error.message : String(error || '');
+  var low = msg.toLowerCase();
+  if(low.indexOf('invalid login credentials') !== -1) return 'E-mail ou senha incorretos. Confira os dados e tente novamente.';
+  if(low.indexOf('email not confirmed') !== -1) return 'Seu e-mail ainda não foi confirmado. Confira sua caixa de entrada, confirme o cadastro e depois tente entrar.';
+  if(low.indexOf('already registered') !== -1 || low.indexOf('already been registered') !== -1) return 'Este e-mail já tem conta. Toque em Entrar e use sua senha.';
+  if(low.indexOf('password should be at least') !== -1 || low.indexOf('weak password') !== -1) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if(low.indexOf('invalid email') !== -1 || low.indexOf('unable to validate email') !== -1) return 'Digite um e-mail válido.';
+  if(low.indexOf('rate limit') !== -1 || low.indexOf('too many requests') !== -1) return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.';
+  if(low.indexOf('failed to fetch') !== -1 || low.indexOf('network') !== -1) return 'Sem conexão. Verifique sua internet e tente novamente.';
+  if(low.indexOf('signups not allowed') !== -1 || low.indexOf('signup is disabled') !== -1) return 'A criação de contas está desativada. Entre com uma conta já criada.';
+  return 'Não foi possível ' + (action || 'concluir') + (msg ? ': ' + msg : '. Tente novamente.');
+}
+function setAuthMessage(text, type){
+  if(gateVisible()) setLoginMessage(text, type || 'info');
+}
+function getCredentials(){
+  var email = document.getElementById('loginEmail').value.trim();
+  var pass = document.getElementById('loginPass').value;
+  return { email: email, pass: pass, fromGate: true };
+}
+function validateCredentials(cred, isSignUp){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cred.email)){ setAuthMessage('Digite um e-mail válido para continuar.', 'error'); return false; }
+  if(!cred.pass){ setAuthMessage('Digite sua senha para continuar.', 'error'); return false; }
+  if(isSignUp && cred.pass.length < 6){ setAuthMessage('A senha precisa ter pelo menos 6 caracteres.', 'error'); return false; }
+  return true;
+}
+function submitLogin(event){ event.preventDefault(); signIn(); return false; }
+function toggleLoginPassword(){
+  var input = document.getElementById('loginPass'), btn = document.getElementById('loginPassToggle');
+  var show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.textContent = show ? 'Ocultar' : 'Mostrar';
+  btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+  input.focus();
+}
+function retryConnection(){
+  document.getElementById('loginRetryBtn').hidden = true;
+  setGateChecking('Conectando…');
+  connectSupabase();
+}
+
+function ensureSupabaseLib(cb){
+  if(window.supabase) return cb(true);
+  if(!document.querySelector('script[data-supabase-fallback]')){ var s=document.createElement('script'); s.src='https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'; s.integrity='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7'; s.crossOrigin='anonymous'; s.setAttribute('data-supabase-fallback','1'); document.head.appendChild(s); }
+  var tries = 0; var iv = setInterval(function(){ tries++; if(window.supabase){ clearInterval(iv); cb(true); } else if(tries >= 25){ clearInterval(iv); cb(false); } }, 200);
+}
+async function restoreSession(){
+  if(!sb){
+    lockApp('Não foi possível conectar. Verifique sua internet e toque em Tentar novamente.', 'error', true);
+    return;
+  }
+  if(!currentUser) setGateChecking('Verificando se já existe uma sessão salva…');
+  try{
+    var r = await sb.auth.getSession();
+    if(r.error) throw r.error;
+    if(r.data && r.data.session && r.data.session.user){
+      unlockApp(r.data.session.user);
+      await loadAll();
+    } else {
+      currentUser = null;
+      clearState();
+      setStatus(true, 'Faça login para acessar o app');
+      lockApp('Entre com seu e-mail e senha para acessar o app.');
+    }
+  }catch(e){
+    currentUser = null;
+    setStatus(false, 'Sem conexão');
+    lockApp(authErrorPT(e, 'verificar sua sessão') + ' Toque em Tentar novamente.', 'error', true);
+  }
+}
+function connectSupabase(){
+  var url = SUPABASE_URL.trim().replace(/\/+$/,'');
+  var key = SUPABASE_ANON_KEY.trim();
+  if(!url || !key){ setStatus(false, 'Sem conexão'); if(!currentUser) lockApp('A conexão não está configurada. Toque em Tentar novamente.', 'error', true); return; }
+  var signature = url + '\n' + key;
+  if(sb && signature === connectedSignature){ restoreSession(); return; }
+  setStatus(false, 'Conectando…');
+  if(!currentUser) setGateChecking('Conectando…');
+  ensureSupabaseLib(function(ok){
+    if(!ok){
+      setStatus(false, 'Sem conexão');
+      lockApp('Não foi possível conectar. Verifique sua internet e toque em Tentar novamente.', 'error', true);
+      return;
+    }
+    try{
+      if(sb && signature !== connectedSignature){ currentUser = null; clearState(); }
+      sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      connectedSignature = signature;
+      sb.auth.onAuthStateChange(function(ev, session){
+        if(session && session.user){
+          var changed = !currentUser || currentUser.id !== session.user.id;
+          unlockApp(session.user);
+          if(changed) loadAll();
+        }
+        if(ev === 'SIGNED_OUT'){
+          currentUser = null;
+          clearState();
+          setStatus(true, 'Faça login para acessar o app');
+          lockApp('Você saiu. Entre novamente para acessar o app.', 'info', false, true);
+        }
+      });
+      restoreSession();
+    }catch(e){
+      sb = null; connectedSignature = '';
+      setStatus(false, 'Erro ao conectar');
+      if(!currentUser) lockApp('Erro ao conectar. Verifique sua internet e toque em Tentar novamente.', 'error', true);
+    }
+  });
+}
+async function signUp(){
+  if(authLoading) return;
+  var cred = getCredentials();
+  if(!validateCredentials(cred, true)) return;
+  if(!sb){
+    setAuthMessage('Conectando… Aguarde um instante e toque em Criar conta novamente.', 'error');
+    document.getElementById('loginRetryBtn').hidden = false;
+    connectSupabase();
+    return;
+  }
+  setAuthLoading(true, 'signup');
+  setAuthMessage('Criando sua conta…', 'info checking');
+  try{
+    var r = await sb.auth.signUp({ email: cred.email, password: cred.pass });
+    if(r.error) throw r.error;
+    if(r.data && r.data.session && r.data.user){
+      unlockApp(r.data.user, true);
+      await loadAll();
+    } else if(cred.fromGate){
+      lockApp('Conta criada. Confira seu e-mail para confirmar o cadastro e depois toque em Entrar.', 'ok');
+    } else {
+      setAuthMessage('Conta criada. Confira seu e-mail para confirmar o cadastro e depois toque em Entrar.', 'ok');
+    }
+  }catch(e){
+    var text = authErrorPT(e, 'criar a conta');
+    if(cred.fromGate) lockApp(text, 'error'); else setAuthMessage(text, 'error');
+  }finally{
+    setAuthLoading(false);
+  }
+}
+async function signIn(){
+  if(authLoading) return;
+  var cred = getCredentials();
+  if(!validateCredentials(cred, false)) return;
+  if(!sb){
+    setAuthMessage('Conectando… Aguarde um instante e toque em Entrar novamente.', 'error');
+    document.getElementById('loginRetryBtn').hidden = false;
+    connectSupabase();
+    return;
+  }
+  setAuthLoading(true, 'signin');
+  setAuthMessage('Entrando…', 'info checking');
+  try{
+    var r = await sb.auth.signInWithPassword({ email: cred.email, password: cred.pass });
+    if(r.error) throw r.error;
+    unlockApp(r.data.user, true);
+    await loadAll();
+  }catch(e){
+    var text = authErrorPT(e, 'entrar');
+    if(cred.fromGate){
+      lockApp(text, 'error');
+      var passInput = document.getElementById('loginPass');
+      passInput.focus(); passInput.select();
+    } else {
+      setAuthMessage(text, 'error');
+    }
+  }finally{
+    setAuthLoading(false);
+  }
+}
+async function signOut(){
+  var btns = ['signOutBtn'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  btns.forEach(function(b){ b.disabled = true; b.textContent = 'Saindo…'; });
+  var signOutError = null;
+  try{
+    if(sb){
+      var r = await sb.auth.signOut();
+      if(r.error) throw r.error;
+    }
+  }catch(e){ signOutError = e; }
+  currentUser = null;
+  clearState();
+  setStatus(!!sb, sb ? 'Faça login para acessar o app' : 'Sem conexão');
+  lockApp(signOutError
+    ? 'Você saiu neste aparelho, mas houve um erro ao encerrar a sessão na nuvem. Entre novamente para acessar o app.'
+    : 'Você saiu. Entre novamente para acessar o app.', signOutError ? 'warn' : 'info', false, true);
+  btns.forEach(function(b){ b.disabled = false; b.textContent = 'Sair'; });
+}
+async function loadAll(){
+  if(!sb || !currentUser) { renderAll(); return; }
+  if(loadPromise && loadUserId === currentUser.id) return loadPromise;
+  loadUserId = currentUser.id;
+  loadPromise = (async function(){
+    var results = await Promise.all([
+      sb.from('rotas').select('*').order('data', {ascending:false}).order('created_at', {ascending:false}),
+      sb.from('abastecimentos').select('*').order('data', {ascending:false}).order('created_at', {ascending:false}),
+      sb.from('configuracoes').select('*').maybeSingle()
+    ]);
+    var r1 = results[0], r2 = results[1], r3 = results[2];
+    var errors = [r1.error, r2.error, r3.error].filter(Boolean);
+    if(r1.data) state.rotas = r1.data;
+    if(r2.data) state.abastecimentos = r2.data;
+    if(r3.data){
+      state.config = { motorista:r3.data.motorista||'', veiculo:(r3.data.veiculo||'')+(r3.data.placa?' • '+r3.data.placa:''), adiantamento:r3.data.adiantamento||0, whatsapp:r3.data.whatsapp_destino||'' };
+      document.getElementById('confMotorista').value = state.config.motorista;
+      document.getElementById('confVeiculo').value = state.config.veiculo;
+      document.getElementById('confAdiant').value = state.config.adiantamento;
+      document.getElementById('wDestino').value = state.config.whatsapp;
+    }
+    if(errors.length){
+      setStatus(false, 'Conectado, mas não consegui carregar seus dados. Feche e abra o app para tentar de novo.');
+    }
+    renderAll();
+  })();
+  try{ await loadPromise; } finally { loadPromise = null; loadUserId = ''; }
+}
+
+function lastOdoFinal(){
+  var withFinal = state.rotas.filter(function(r){ return r.odometro_final!=null && r.odometro_final!==''; });
+  if(!withFinal.length) return '';
+  var sorted = withFinal.slice().sort(function(a,b){
+    var byDate = (b.data||'').localeCompare(a.data||'');
+    if(byDate) return byDate;
+    return String(b.created_at||'').localeCompare(String(a.created_at||''));
+  });
+  return sorted[0].odometro_final;
+}
+async function uploadPhoto(inputId, prefix){
+  var input = document.getElementById(inputId);
+  var file = input && input.files && input.files[0];
+  if(!file) return '';
+  if(!sb || !currentUser) return '';
+  var safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g,'-');
+  var path = currentUser.id + '/' + prefix + '-' + Date.now() + '-' + safeName;
+  var r = await sb.storage.from('fotos').upload(path, file, { upsert:false });
+  if(r.error) throw new Error('Não foi possível enviar a foto: ' + r.error.message);
+  return path;
+}
+function calcAbast(){ var l = parseFloat(document.getElementById('aLitros').value)||0, v = parseFloat(document.getElementById('aValorLitro').value)||0; document.getElementById('aTotal').value = fmt(l*v); }
+
+async function addRota(){
+  if(!requireLogin()) return;
+  var btn = document.getElementById('saveRotaBtn'), msg = document.getElementById('rotaMsg');
+  var ini = parseFloat(document.getElementById('rOdoIni').value); if(isNaN(ini)) ini = parseFloat(lastOdoFinal()) || null;
+  var fim = parseFloat(document.getElementById('rOdoFim').value); if(isNaN(fim)) fim = null;
+  var rota = { data: document.getElementById('rData').value || iso, origem: document.getElementById('rOrigem').value.trim(), destino: document.getElementById('rDestino').value.trim(), odometro_inicial: ini, odometro_final: fim, motivo: document.getElementById('rMotivo').value.trim(), observacao: document.getElementById('rObs').value.trim(), foto_odometro_url:'' };
+  if(!rota.origem || !rota.destino){ msg.textContent = 'Preencha origem e destino.'; return; }
+  if(ini!=null && fim!=null && fim < ini){ msg.textContent = 'O odômetro final não pode ser menor que o inicial.'; return; }
+  btn.disabled = true; msg.textContent = 'Salvando rota…';
+  try{
+    rota.foto_odometro_url = await uploadPhoto('rFoto','odometro');
+    var payload = Object.assign({}, rota, { user_id: currentUser.id });
+    var r = await sb.from('rotas').insert(payload).select().single();
+    if(r.error) throw r.error;
+    state.rotas.unshift(r.data);
+    msg.textContent = 'Rota salva na nuvem.';
+    document.getElementById('rOrigem').value=''; document.getElementById('rDestino').value=''; document.getElementById('rOdoFim').value=''; document.getElementById('rObs').value=''; document.getElementById('rFoto').value='';
+    document.getElementById('rOdoIni').value = fim!=null ? fim : '';
+    renderAll();
+  }catch(e){ msg.textContent = 'Não foi possível salvar a rota: ' + (e.message || e); }
+  finally{ btn.disabled = false; }
+}
+async function addAbast(){
+  if(!requireLogin()) return;
+  var btn = document.getElementById('saveAbastBtn'), msg = document.getElementById('abastMsg');
+  var litros = parseFloat(document.getElementById('aLitros').value)||0, vl = parseFloat(document.getElementById('aValorLitro').value)||0;
+  if(litros<=0 || vl<=0){ msg.textContent = 'Preencha litros e valor por litro.'; return; }
+  var ab = { data: document.getElementById('aData').value || iso, litros: litros, valor_litro: vl, posto: document.getElementById('aPosto').value.trim(), odometro: parseFloat(document.getElementById('aOdo').value)||null, foto_cupom_url:'' };
+  btn.disabled = true; msg.textContent = 'Salvando abastecimento…';
+  try{
+    ab.foto_cupom_url = await uploadPhoto('aFoto','cupom');
+    var payload = Object.assign({}, ab, { user_id: currentUser.id });
+    var r = await sb.from('abastecimentos').insert(payload).select().single();
+    if(r.error) throw r.error;
+    state.abastecimentos.unshift(r.data);
+    msg.textContent = 'Abastecimento salvo na nuvem.';
+    document.getElementById('aLitros').value=''; document.getElementById('aValorLitro').value=''; document.getElementById('aTotal').value=''; document.getElementById('aFoto').value='';
+    renderAll();
+  }catch(e){ msg.textContent = 'Não foi possível salvar o abastecimento: ' + (e.message || e); }
+  finally{ btn.disabled = false; }
+}
+async function delItem(tipo, id){
+  if(!requireLogin()) return;
+  try{
+    if(sb && currentUser){
+      var r = await sb.from(tipo).delete().eq('id', id);
+      if(r.error) throw r.error;
+    }
+    if(tipo==='rotas') state.rotas = state.rotas.filter(function(x){ return String(x.id)!==String(id); });
+    else state.abastecimentos = state.abastecimentos.filter(function(x){ return String(x.id)!==String(id); });
+    renderAll();
+  }catch(e){
+    document.getElementById(tipo==='rotas' ? 'rotaMsg' : 'abastMsg').textContent = 'Não foi possível excluir: ' + (e.message || e);
+  }
+}
+async function saveConfig(){
+  if(!requireLogin()) return;
+  var msg = document.getElementById('configMsg');
+  state.config.motorista = document.getElementById('confMotorista').value.trim();
+  state.config.veiculo = document.getElementById('confVeiculo').value.trim();
+  state.config.adiantamento = parseFloat(document.getElementById('confAdiant').value)||0;
+  state.config.whatsapp = document.getElementById('wDestino').value.trim();
+  try{
+    if(sb && currentUser){
+      var r = await sb.from('configuracoes').upsert({ user_id: currentUser.id, motorista: state.config.motorista, veiculo: state.config.veiculo, adiantamento: state.config.adiantamento, whatsapp_destino: state.config.whatsapp }, { onConflict:'user_id' });
+      if(r.error) throw r.error;
+      msg.textContent = 'Configuração salva na nuvem.';
+    } else {
+      msg.textContent = 'Sessão expirada. Entre novamente para salvar a configuração.';
+      lockApp('Sua sessão expirou. Entre novamente para acessar o app.', 'warn');
+    }
+  }catch(e){ msg.textContent = 'Não foi possível salvar a configuração: ' + (e.message || e); }
+  renderAll();
+}
+
+function monthOf(d){ return (d||'').slice(0,7); }
+function renderAll(){
+  var mes = iso.slice(0,7);
+  var rotasMes = state.rotas.filter(function(r){ return monthOf(r.data)===mes; });
+  var abMes = state.abastecimentos.filter(function(a){ return monthOf(a.data)===mes; });
+  var km = rotasMes.reduce(function(s,r){ return s + routeKm(r); },0);
+  var gasto = abMes.reduce(function(s,a){ return s + fuelTotal(a); },0);
+  var litros = abMes.reduce(function(s,a){ return s + (+a.litros||0); },0);
+  var adiant = +state.config.adiantamento||0, saldo = adiant - gasto;
+  document.getElementById('kKm').textContent = km.toLocaleString('pt-BR') + ' km';
+  document.getElementById('kRotas').textContent = rotasMes.length + ' rotas neste mês';
+  document.getElementById('kGasto').textContent = fmt(gasto);
+  document.getElementById('kLitros').textContent = litros.toLocaleString('pt-BR') + ' L no mês';
+  document.getElementById('kSaldo').textContent = fmt(saldo);
+  document.getElementById('kSaldo').style.color = saldo < 0 ? 'var(--danger)' : 'var(--ok)';
+  document.getElementById('kConsumo').textContent = (litros>0 && km>0) ? (km/litros).toFixed(1).replace('.',',') + ' km/L' : '—';
+  document.getElementById('kCustoKm').textContent = km>0 ? fmt(gasto/km) + ' por km' : 'Lance rotas e abastecimentos';
+  var alerts = [];
+  if(saldo < 0) alerts.push('<div class="alert warn"><strong>Gasto acima do adiantamento:</strong> saldo de ' + fmt(saldo) + ' neste mês.</div>');
+  if(litros>0 && km>0 && (km/litros) < 8) alerts.push('<div class="alert warn"><strong>Consumo baixo:</strong> ' + (km/litros).toFixed(1).replace('.',',') + ' km/L neste mês. Vale conferir o veículo.</div>');
+  if(currentUser && alerts.length===0) alerts.push('<div class="alert ok">Tudo certo neste mês — nenhum alerta de saldo ou consumo.</div>');
+  document.getElementById('alerts').innerHTML = alerts.join('');
+  if(!document.getElementById('rOdoIni').value) document.getElementById('rOdoIni').placeholder = lastOdoFinal() ? 'Último final: ' + lastOdoFinal() : 'Preenche sozinho com o último final';
+  document.getElementById('listaRotas').innerHTML = state.rotas.length ? state.rotas.map(function(r){ var kmv = routeKm(r); return '<div class="item"><div class="item-top"><b>' + esc(r.origem) + ' → ' + esc(r.destino) + '</b>' + (kmv? '<span class="km-chip">' + esc(kmv.toLocaleString('pt-BR')) + ' km</span>' : '') + '</div><p>' + esc(r.data) + (r.motivo?' • '+esc(r.motivo):'') + ' • Odômetro ' + esc(r.odometro_inicial==null?'—':r.odometro_inicial) + ' → ' + esc(r.odometro_final==null?'—':r.odometro_final) + (r.observacao?' • '+esc(r.observacao):'') + (r.foto_odometro_url?' • Foto anexada':'') + '</p><button type="button" class="small danger" onclick="delItem(\'rotas\',\'' + esc(r.id) + '\')">Excluir</button></div>'; }).join('') : '<p class="empty">Nenhuma rota ainda.<br>Salve a primeira rota no formulário acima.</p>';
+  document.getElementById('listaAbast').innerHTML = state.abastecimentos.length ? state.abastecimentos.map(function(a){ return '<div class="item"><div class="item-top"><b>' + (a.posto ? esc(a.posto) : 'Abastecimento') + '</b><span class="money-chip">' + fmt(fuelTotal(a)) + '</span></div><p>' + esc(a.data) + ' • ' + esc(a.litros) + ' L × ' + fmt(a.valor_litro) + '/L' + (a.odometro?' • Odômetro '+esc(a.odometro):'') + (a.foto_cupom_url?' • Foto anexada':'') + '</p><button type="button" class="small danger" onclick="delItem(\'abastecimentos\',\'' + esc(a.id) + '\')">Excluir</button></div>'; }).join('') : '<p class="empty">Nenhum abastecimento ainda.<br>Registre o primeiro no formulário acima.</p>';
+  renderFechamento(); refreshWhats();
+}
+function renderFechamento(){
+  var mes = document.getElementById('fMes').value || iso.slice(0,7);
+  var rotas = state.rotas.filter(function(r){ return monthOf(r.data)===mes; });
+  var abs = state.abastecimentos.filter(function(a){ return monthOf(a.data)===mes; });
+  var by = {};
+  rotas.forEach(function(r){ var m = r.motivo || 'Sem motivo'; by[m] = by[m] || {km:0, n:0}; by[m].km += routeKm(r); by[m].n++; });
+  var gasto = abs.reduce(function(s,a){ return s + fuelTotal(a); },0);
+  var litros = abs.reduce(function(s,a){ return s + (+a.litros||0); },0);
+  var kmT = rotas.reduce(function(s,r){ return s + routeKm(r); },0);
+  var ordemMotivos = ['Suporte Técnico','Manutenção','Entrega','Vistoria','Outro'];
+  var rows = Object.keys(by).sort(function(a,b){ var ia = ordemMotivos.indexOf(a), ib = ordemMotivos.indexOf(b); return (ia===-1?ordemMotivos.length:ia) - (ib===-1?ordemMotivos.length:ib); }).map(function(k){ return '<tr><td>' + esc(k) + '</td><td>' + by[k].n + '</td><td>' + by[k].km.toLocaleString('pt-BR') + ' km</td></tr>'; }).join('');
+  document.getElementById('fechamentoOut').innerHTML = (rows ? '<table><tr><th>Motivo</th><th>Rotas</th><th>KM</th></tr>' + rows + '</table>' : '<p>Sem rotas neste mês.</p>') + '<p><strong>Total do mês:</strong> ' + kmT.toLocaleString('pt-BR') + ' km • ' + litros.toLocaleString('pt-BR') + ' L • ' + fmt(gasto) + ' • Saldo ' + fmt((+state.config.adiantamento||0)-gasto) + '</p>';
+}
+function refreshWhats(){
+  var d = document.getElementById('wData').value || iso;
+  var doDia = state.rotas.filter(function(r){ return r.data===d; });
+  var km = doDia.reduce(function(s,r){ return s + routeKm(r); },0);
+  var linhas = doDia.map(function(r){ return '• ' + r.origem + ' → ' + r.destino + (r.motivo?' ('+r.motivo+')':''); }).join('\n') || '• Sem rotas nesta data';
+  document.getElementById('wTexto').value = 'Controle de Rotas — ' + d.split('-').reverse().join('/') + '\n' + linhas + '\nTotal: ' + km.toLocaleString('pt-BR') + ' km em ' + doDia.length + ' rota(s).';
+}
+function openWhats(){ if(!requireLogin()) return; refreshWhats(); var dest = document.getElementById('wDestino').value.replace(/\D/g,''); var url = 'https://wa.me/' + (dest?dest:'') + '?text=' + encodeURIComponent(document.getElementById('wTexto').value); window.open(url, '_blank'); }
+async function copyText(text, msgId, okText){
+  var msg = msgId ? document.getElementById(msgId) : null;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+    else {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    if(msg) msg.textContent = okText;
+    return true;
+  }catch(e){
+    if(msg) msg.textContent = 'Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.';
+    return false;
+  }
+}
+function copyWhats(){ if(!requireLogin()) return; refreshWhats(); copyText(document.getElementById('wTexto').value, null, ''); }
+function download(name, content, type){
+  var blob = new Blob([content], {type:type});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+}
+function exportJSON(){ if(!requireLogin()) return; download('controle-rotas-backup.json', JSON.stringify({rotas:state.rotas, abastecimentos:state.abastecimentos, config:state.config}, null, 2), 'application/json;charset=utf-8'); }
+function csvCell(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }
+function exportCSV(){
+  if(!requireLogin()) return;
+  var rows = [['tipo','data','origem','destino','km','litros','valor_total','motivo']];
+  state.rotas.forEach(function(r){ rows.push(['rota', r.data, r.origem, r.destino, routeKm(r), '', '', r.motivo||'']); });
+  state.abastecimentos.forEach(function(a){ rows.push(['abastecimento', a.data, a.posto||'', '', '', a.litros, fuelTotal(a).toFixed(2), '']); });
+  download('controle-rotas.csv', '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n'), 'text/csv;charset=utf-8');
+}
+function rotaKey(r){ return [r.data||'', r.origem||'', r.destino||'', r.odometro_inicial==null?'':r.odometro_inicial, r.odometro_final==null?'':r.odometro_final].join('|'); }
+function abastKey(a){ return [a.data||'', a.litros||'', a.valor_litro||'', a.posto||'', a.odometro==null?'':a.odometro].join('|'); }
+async function importJSON(ev){
+  var f = ev.target.files[0]; if(!f) return;
+  if(!requireLogin()){ ev.target.value = ''; return; }
+  var msg = document.getElementById('importMsg');
+  try{
+    var j = JSON.parse(await f.text());
+    var seenRotas = {}, seenAbast = {};
+    state.rotas.forEach(function(r){ seenRotas[rotaKey(r)] = 1; });
+    state.abastecimentos.forEach(function(a){ seenAbast[abastKey(a)] = 1; });
+    var newRotas = (j.rotas||[]).filter(function(r){ var k = rotaKey(r); if(seenRotas[k]) return false; seenRotas[k]=1; return r.origem && r.destino; });
+    var newAbast = (j.abastecimentos||[]).filter(function(a){ var k = abastKey(a); if(seenAbast[k]) return false; seenAbast[k]=1; return +a.litros>0 && +a.valor_litro>0; });
+    if(sb && currentUser){
+      msg.textContent = 'Importando para a nuvem…';
+      if(newRotas.length){
+        var rotaPayload = newRotas.map(function(r){ return { user_id:currentUser.id, data:r.data||iso, origem:r.origem, destino:r.destino, odometro_inicial:r.odometro_inicial==null?null:+r.odometro_inicial, odometro_final:r.odometro_final==null?null:+r.odometro_final, motivo:r.motivo||'', observacao:r.observacao||'', foto_odometro_url:r.foto_odometro_url||'' }; });
+        var rr = await sb.from('rotas').insert(rotaPayload).select();
+        if(rr.error) throw rr.error;
+        state.rotas = (rr.data||[]).concat(state.rotas);
+      }
+      if(newAbast.length){
+        var abPayload = newAbast.map(function(a){ return { user_id:currentUser.id, data:a.data||iso, litros:+a.litros, valor_litro:+a.valor_litro, posto:a.posto||'', odometro:a.odometro==null?null:+a.odometro, foto_cupom_url:a.foto_cupom_url||'' }; });
+        var ra = await sb.from('abastecimentos').insert(abPayload).select();
+        if(ra.error) throw ra.error;
+        state.abastecimentos = (ra.data||[]).concat(state.abastecimentos);
+      }
+      if(j.config){
+        state.config = Object.assign({}, state.config, j.config);
+        var rc = await sb.from('configuracoes').upsert({ user_id:currentUser.id, motorista:state.config.motorista||'', veiculo:state.config.veiculo||'', adiantamento:+state.config.adiantamento||0, whatsapp_destino:state.config.whatsapp||'' }, { onConflict:'user_id' });
+        if(rc.error) throw rc.error;
+        document.getElementById('confMotorista').value = state.config.motorista||'';
+        document.getElementById('confVeiculo').value = state.config.veiculo||'';
+        document.getElementById('confAdiant').value = state.config.adiantamento||0;
+        document.getElementById('wDestino').value = state.config.whatsapp||'';
+      }
+      msg.textContent = 'Importação concluída na nuvem: ' + newRotas.length + ' rota(s) e ' + newAbast.length + ' abastecimento(s) novos, sem duplicar os iguais.';
+    } else {
+      msg.textContent = 'Sessão expirada. Entre novamente e importe o arquivo de novo.';
+      lockApp('Sua sessão expirou. Entre novamente para acessar o app.', 'warn');
+    }
+    renderAll();
+  }catch(e){
+    msg.textContent = 'Não foi possível importar: ' + (e.message || 'arquivo inválido') + '. Confira o arquivo e tente novamente.';
+  } finally {
+    ev.target.value = '';
+  }
+}
+if(SUPABASE_URL && SUPABASE_ANON_KEY){ connectSupabase(); }
+renderAll();
+</script>
+</body>
+</html>
