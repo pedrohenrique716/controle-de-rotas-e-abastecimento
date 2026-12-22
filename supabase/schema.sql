@@ -105,3 +105,15 @@ create policy "fotos - apagar proprias" on storage.objects
 -- Pronto! Agora copie a Project URL e a chave publicável
 -- em Settings > API e preencha os placeholders no index.html.
 -- Nunca use a chave secreta (service_role) no app.
+
+-- ---------- OPCIONAL 2.0: histórico e tempo real ----------
+-- O app funciona sem isto; rode para histórico preciso e atualização
+-- instantânea entre aparelhos.
+alter table public.rotas add column if not exists updated_at timestamptz not null default now();
+alter table public.abastecimentos add column if not exists updated_at timestamptz not null default now();
+alter table public.configuracoes add column if not exists updated_at timestamptz not null default now();
+do $$ begin
+  begin alter publication supabase_realtime add table public.rotas; exception when duplicate_object then null; end;
+  begin alter publication supabase_realtime add table public.abastecimentos; exception when duplicate_object then null; end;
+  begin alter publication supabase_realtime add table public.configuracoes; exception when duplicate_object then null; end;
+end $$;

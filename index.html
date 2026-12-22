@@ -6,9 +6,6 @@
 <meta name="color-scheme" content="light"/>
 <meta name="theme-color" content="#820AD1"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 64'%3E%3Crect width='72' height='64' rx='15' fill='%23820AD1'/%3E%3Cpath d='M17 54C27 54 29 45 22 37 15 29 12 24 18 16 23 9 32 10 37 17L48 34C54 42 52 50 44 49 52 48 55 40 52 32 50 25 54 18 58 14' fill='none' stroke='white' stroke-width='4.6' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='54' r='5.5' fill='white'/%3E%3Cpath d='M36 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 8-8Z' fill='white'/%3E%3Ccircle cx='36' cy='10' r='3.2' fill='%23820AD1'/%3E%3Cpath d='M50 4 68 8 57 21 54 13Z' fill='white'/%3E%3C/svg%3E"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"/>
 <title>Controle de Rotas e abastecimento</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>if(!window.supabase){var s=document.createElement("script");s.src="https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js";s.integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7";s.crossOrigin="anonymous";s.setAttribute("data-supabase-fallback","1");document.head.appendChild(s);}</script>
@@ -16,18 +13,17 @@
 :root{
   color-scheme:light;
   --bg:#f6f6f8; --surface:#ffffff; --surface-2:#f7f5fa; --field:#f0f0f5;
-  --border:#ece7f2; --text:#191919; --muted:#6d6d7a; --accent:#820AD1; --accent-2:#820AD1;
+  --border:#e3dceE; --text:#191919; --muted:#54545f; --accent:#820AD1;
   --accent-hover:#6d08b3; --accent-soft:#f3e8fd; --accent-soft-2:#ead7fb; --green:#22c55e;
   --purple-deep:#5c078f; --purple-dark:#47056e;
-  --danger:#d92d20; --ok:#0a8a4d; --warn-bg:#fdf0d3; --warn-text:#7a4b00;
-  --ok-bg:#e6f7ee; --ok-text:#067647; --info-bg:#f3e8fd; --info-text:#5c078f;
-  --radius:24px; --shadow:0 12px 32px rgba(130,10,209,.10),0 2px 8px rgba(17,17,17,.05);
-  --shadow-sm:0 6px 20px rgba(130,10,209,.07),0 1px 4px rgba(17,17,17,.04);
+  --danger:#b42318; --ok:#067647; --warn-bg:#fdf0d3; --warn-text:#6b4200;
+  --ok-bg:#e6f7ee; --ok-text:#05603a; --info-bg:#f3e8fd; --info-text:#4a066f;
+  --radius:24px; --shadow-sm:0 6px 20px rgba(130,10,209,.07),0 1px 4px rgba(17,17,17,.04);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
-.wrap{max-width:880px;margin:0 auto;padding:16px 16px calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .glass{background:var(--surface);border:none;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
 .card{padding:24px;margin-bottom:16px}
 h1{font-size:29px;line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:800}
@@ -36,39 +32,40 @@ h2::after{content:"";display:block;width:32px;height:4px;border-radius:99px;back
 h3{font-size:16px;margin:0 0 14px;font-weight:800}
 p,li{font-size:15px;line-height:1.55;color:var(--muted)}
 strong{color:var(--text)}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#ffffff;font-size:13px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
-.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#f5b544;box-shadow:0 0 0 4px rgba(245,181,68,.25)}.dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.28)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;min-height:48px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#ffffff;font-size:13px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+button.badge{cursor:pointer;box-shadow:none;font:inherit;font-size:13px;text-align:left}
+button.badge:hover{background:rgba(255,255,255,.28)}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#f5b544;box-shadow:0 0 0 4px rgba(245,181,68,.25)}.dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.28)}.dot.off{background:#ffb020}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 .grid4{grid-template-columns:1fr 1fr}
 @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}.grid4{grid-template-columns:repeat(4,1fr)}}
 label{font-size:13px;font-weight:700;color:var(--text);display:block;margin:14px 0 7px}
 .grid label:first-child,.grid>div>label{margin-top:0}
 input,select,textarea{width:100%;min-height:56px;padding:14px 16px;border-radius:16px;border:1.5px solid transparent;background:var(--field);color:var(--text);font:inherit;font-size:16px;font-weight:550;transition:border-color .15s,box-shadow .15s,background .15s}
-input::placeholder,textarea::placeholder{color:var(--muted);font-weight:500}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
-input[readonly]{font-weight:800;color:var(--accent)}
-input[type="file"]{border:1.5px dashed #d8b4f5;background:var(--surface-2);font-size:14px;padding:12px 14px}
+input::placeholder,textarea::placeholder{color:#6a6a76;font-weight:500}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
 textarea{min-height:112px;resize:vertical;line-height:1.55}
 button,.btn{min-height:56px;padding:15px 24px;border-radius:999px;border:1.5px solid transparent;background:var(--accent);color:#fff;font-weight:800;font:inherit;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;box-shadow:0 10px 24px rgba(130,10,209,.28);transition:transform .12s,box-shadow .15s,background .15s;-webkit-tap-highlight-color:transparent}
 button:hover,.btn:hover{background:var(--accent-hover)}
 button:active,.btn:active{transform:scale(.98)}
-button.secondary,.btn.secondary{background:var(--accent-soft);color:var(--accent);border-color:transparent;box-shadow:none}
+button.secondary,.btn.secondary{background:var(--accent-soft);color:var(--purple-deep);border-color:transparent;box-shadow:none}
 button.secondary:hover,.btn.secondary:hover{background:var(--accent-soft-2)}
-button.danger{background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger);border-color:color-mix(in srgb,var(--danger) 35%,var(--border));box-shadow:none}
-button.small{min-height:44px;padding:10px 16px;font-size:13.5px;border-radius:999px}
+button.danger{background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,var(--border));box-shadow:none}
+button.small{min-height:48px;padding:10px 18px;font-size:14px;border-radius:999px}
 button:disabled{opacity:.55;cursor:wait;transform:none}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--accent) 0%,var(--purple-deep) 100%);border:none;border-radius:28px;color:#fff;padding:26px;box-shadow:0 18px 40px rgba(130,10,209,.35)}
 .hero h1{color:#fff}
-.hero .hero-sub{margin:6px 0 0;color:#ecd9fb;font-size:14.5px;font-weight:600}
+.hero .hero-sub{margin:6px 0 0;color:#f3e2ff;font-size:14.5px;font-weight:600}
 .hero-route{position:absolute;right:-14px;bottom:-10px;width:230px;opacity:.5;pointer-events:none}
 .hero-top{position:relative;display:flex;align-items:flex-start;gap:16px}
 .brand-mark{flex:0 0 auto;width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#9b30e8,var(--accent) 55%,var(--purple-deep));border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;box-shadow:0 12px 28px rgba(71,5,110,.45)}
 .brand-mark svg{width:52px;height:52px}
 .hero .row{position:relative}
-#signOutBtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none;margin-left:auto}
-#signOutBtn:hover{background:rgba(255,255,255,.24)}
+#signOutBtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;box-shadow:none;margin-left:auto}
+#signOutBtn:hover{background:rgba(255,255,255,.28)}
+.version-chip{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-size:12.5px;font-weight:800}
 .kpi{padding:18px;border-radius:var(--radius)}
 .kpi-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;background:var(--accent-soft);color:var(--accent)}
 .kpi-ic svg{width:22px;height:22px}
@@ -78,37 +75,59 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 .alert.warn{background:var(--warn-bg);color:var(--warn-text)}
 .alert.ok{background:var(--ok-bg);color:var(--ok-text)}
 .alert.info{background:var(--info-bg);color:var(--info-text)}
+.alert .row{margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:12px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}th{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .item{padding:16px;border-radius:20px;background:var(--surface-2);border:none;margin-bottom:10px}
 .item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.item b{font-size:16px;font-weight:800}
+.item b{font-size:16px;font-weight:800;overflow-wrap:anywhere}
 .item p{margin:5px 0 12px;font-size:13.5px}
-.km-chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--purple-deep);font-size:13px;font-weight:800;white-space:nowrap}
-.money-chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--purple-deep);font-size:13px;font-weight:800;white-space:nowrap}
-.empty{border:1.5px dashed var(--border);border-radius:18px;padding:22px 16px;text-align:center;margin:0;font-weight:600}
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px;border-radius:28px;width:min(640px,calc(100vw - 20px));background:#ffffff;border:none;box-shadow:0 16px 44px rgba(92,7,143,.20),0 2px 10px rgba(17,17,17,.06)}
-.tabs button{background:transparent;color:#767686;border:none;box-shadow:none;white-space:normal;min-height:56px;min-width:0;padding:7px 2px;font-size:11.5px;font-weight:700;line-height:1.15;border-radius:19px;flex-direction:column;gap:3px}
-.tabs button svg{width:23px;height:23px}
+.item .meta{font-size:12.5px;color:var(--muted);margin:-6px 0 12px}
+.km-chip,.money-chip{flex:0 0 auto;padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--purple-deep);font-size:13px;font-weight:800;white-space:nowrap}
+.pending-chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn-text);font-size:12px;font-weight:800;vertical-align:middle}
+.empty{border:1.5px dashed #cbb8e6;border-radius:18px;padding:22px 16px;text-align:center;margin:0;font-weight:600;color:var(--muted)}
+.filters{margin-bottom:16px}
+.filters .grid{gap:10px}
+.filters input,.filters select{min-height:52px}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:8px;border-radius:28px;width:min(680px,calc(100vw - 16px));background:#ffffff;border:none;box-shadow:0 16px 44px rgba(92,7,143,.20),0 2px 10px rgba(17,17,17,.06)}
+.tabs button{background:transparent;color:#4c4c58;border:none;box-shadow:none;white-space:normal;min-height:58px;min-width:0;padding:7px 1px;font-size:11px;font-weight:700;line-height:1.15;border-radius:19px;flex-direction:column;gap:3px}
+.tabs button svg{width:22px;height:22px}
 .tabs button:hover{background:#f7f0fd}
-.tabs button.active{background:var(--accent-soft);color:var(--accent);font-weight:800}
+.tabs button.active{background:var(--accent-soft);color:var(--purple-deep);font-weight:800}
 .section{display:none}.section.active{display:block;animation:sec-in .25s ease}
 @keyframes sec-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .small{font-size:13.5px;color:var(--muted);font-weight:600}
+.msg{font-weight:700;font-size:14.5px}
+.msg.ok{color:var(--ok-text)}
+.msg.error{color:var(--danger)}
+.msg.warn{color:var(--warn-text)}
 hr{border:none;border-top:1px solid var(--border);margin:16px 0}
+details{border-radius:18px;background:var(--surface-2);padding:6px 18px;margin-bottom:12px}
+details summary{min-height:52px;display:flex;align-items:center;font-weight:800;font-size:15.5px;cursor:pointer;color:var(--text)}
+details ul{margin:0 0 14px;padding-left:20px}
+details p{margin:0 0 14px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;width:min(560px,calc(100vw - 24px));background:#241033;color:#fff;border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 44px rgba(36,16,51,.45)}
+.toast p{color:#fff;margin:0;font-size:14.5px;font-weight:600;flex:1}
+.toast button{background:#fff;color:var(--purple-deep);box-shadow:none;min-height:48px;padding:10px 18px;font-size:14px}
+.toast button:hover{background:var(--accent-soft)}
+.diag-list{font-size:13px;color:var(--muted);margin:0 0 12px;padding-left:18px;overflow-wrap:anywhere}
+.test-list{list-style:none;padding:0;margin:0 0 12px}
+.test-list li{padding:9px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:baseline}
+.test-ok{color:var(--ok-text);font-weight:800}
+.test-fail{color:var(--danger);font-weight:800}
 @media(max-width:560px){
   .wrap{padding-left:13px;padding-right:13px;padding-top:13px}
   .card{padding:19px}
   .hero{padding:20px;border-radius:24px}
   .brand-mark{width:54px;height:54px;border-radius:17px}
   .brand-mark svg{width:46px;height:46px}
-  h1{font-size:24px}
+  h1{font-size:23px}
   .kpi{padding:15px}.kpi b{font-size:21px}
-  .tabs button{font-size:10.5px}
+  .tabs button{font-size:10px}
   .row>.btn,.row>button{flex:1 1 auto}
   .hero-route{width:170px}
+  #signOutBtn{flex:0 0 auto}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section.active{animation:none}button,.btn{transition:none}}
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section.active{animation:none}button,.btn{transition:none}html{scroll-behavior:auto}}
 [hidden]{display:none!important}
 body.locked{overflow:hidden}
 .login-gate{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;padding:22px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;background:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px) 0 0/26px 26px,linear-gradient(165deg,var(--accent) 0%,var(--purple-deep) 68%,var(--purple-dark) 100%)}
@@ -117,7 +136,7 @@ body.locked{overflow:hidden}
 .login-brand .brand-mark{width:92px;height:92px;border-radius:30px;margin:0 auto 18px}
 .login-brand .brand-mark svg{width:80px;height:80px}
 .login-brand h1{font-size:29px;color:#fff}
-.login-brand p{margin:7px 0 0;color:#ecd9fb;font-size:15px;font-weight:600}
+.login-brand p{margin:7px 0 0;color:#f3e2ff;font-size:15px;font-weight:600}
 .login-card{padding:28px 26px 24px;border-radius:32px;background:#ffffff;box-shadow:0 24px 60px rgba(71,5,110,.45)}
 .login-msg{margin:0 0 6px;display:flex;align-items:center;gap:9px}
 .login-msg.error{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--danger);border-color:color-mix(in srgb,var(--danger) 38%,var(--border))}
@@ -125,14 +144,15 @@ body.locked{overflow:hidden}
 @keyframes login-spin{to{transform:rotate(360deg)}}
 .login-card form>button{width:100%;margin-top:12px;min-height:58px;font-size:16.5px;border-radius:999px}
 .login-card form>button:first-of-type{margin-top:20px}
+.login-card .link-btn{background:transparent;color:var(--purple-deep);box-shadow:none;min-height:52px;font-size:15px;text-decoration:underline}
+.login-card .link-btn:hover{background:var(--accent-soft)}
 .password-wrap{position:relative}
-.password-wrap input{padding-right:96px}
-.password-toggle{position:absolute;right:6px;top:6px;bottom:6px;height:auto;min-height:0;padding:7px 14px;font-size:13.5px;border-radius:999px;box-shadow:none;transition:none}
-.password-toggle:active{transform:scale(.97)}
+.password-wrap input{padding-right:104px}
+.password-toggle{position:absolute;right:4px;top:4px;bottom:4px;height:auto;min-height:48px;padding:7px 14px;font-size:13.5px;border-radius:999px;box-shadow:none;transition:none}
 .login-help{text-align:center;margin:18px 0 0;line-height:1.55}
 .signature{text-align:center;margin:28px 0 6px;font-size:13.5px;color:var(--muted);font-weight:600}
-.signature strong{color:var(--accent);font-weight:800}
-.login-signature{text-align:center;margin:22px 0 0;font-size:13.5px;color:#f0dcff;font-weight:600}
+.signature strong{color:var(--purple-deep);font-weight:800}
+.login-signature{text-align:center;margin:22px 0 0;font-size:13.5px;color:#f3e2ff;font-weight:600}
 .login-signature strong{color:#ffffff;font-weight:800}
 @media(max-width:560px){.login-card{padding:24px 20px 20px}.login-brand h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.login-msg.checking::before{animation:none}}
@@ -145,6 +165,7 @@ body.locked{overflow:hidden}
     <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 72 64" aria-hidden="true"><path d="M17 54C27 54 29 45 22 37 15 29 12 24 18 16 23 9 32 10 37 17L48 34C54 42 52 50 44 49 52 48 55 40 52 32 50 25 54 18 58 14" fill="none" stroke="#ffffff" stroke-width="4.6" stroke-linecap="round"/><circle cx="9" cy="54" r="5.5" fill="#ffffff"/><path d="M36 2a8 8 0 0 1 8 8c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 8-8Z" fill="#ffffff"/><circle cx="36" cy="10" r="3.2" fill="#820AD1"/><path d="M50 4 68 8 57 21 54 13Z" fill="#ffffff"/></svg></div>
     <h1 id="loginTitle">Controle de Rotas e abastecimento</h1>
     <p>Suas rotas, abastecimentos e fechamento em um só lugar.</p>
+    <span class="version-chip">Versão 2.0</span>
   </div>
   <main class="login-card glass" aria-labelledby="loginTitle">
     <div id="loginMsg" class="alert info login-msg checking" role="status" aria-live="polite">Verificando se já existe uma sessão salva…</div>
@@ -154,13 +175,21 @@ body.locked{overflow:hidden}
       <label for="loginPass">Senha</label>
       <div class="password-wrap">
         <input id="loginPass" type="password" placeholder="Sua senha" autocomplete="current-password" disabled>
-        <button type="button" id="loginPassToggle" class="secondary password-toggle" onclick="toggleLoginPassword()" aria-pressed="false" disabled>Mostrar</button>
+        <button type="button" id="loginPassToggle" class="secondary password-toggle" onclick="toggleLoginPassword()" aria-pressed="false" aria-label="Mostrar ou ocultar a senha" disabled>Mostrar</button>
       </div>
       <button type="submit" id="loginBtn" disabled>Entrar</button>
       <button type="button" id="loginSignUpBtn" class="secondary" onclick="signUp()" disabled>Criar conta</button>
+      <button type="button" id="loginForgotBtn" class="link-btn" onclick="forgotPassword()" disabled>Esqueci minha senha</button>
       <button type="button" id="loginRetryBtn" class="secondary" onclick="retryConnection()" hidden>Tentar novamente</button>
     </form>
-    <p class="small login-help">Primeira vez aqui? Preencha e-mail e senha e toque em <strong>Criar conta</strong>. Depois, use o mesmo login em qualquer celular.</p>
+    <form id="recoveryForm" onsubmit="return submitNewPassword(event)" novalidate hidden>
+      <h3 style="margin-top:6px">Criar nova senha</h3>
+      <p class="small">Você abriu o link de recuperação. Defina a nova senha para voltar a entrar normalmente.</p>
+      <label for="recoveryPass">Nova senha (mínimo 6 caracteres)</label>
+      <input id="recoveryPass" type="password" placeholder="Nova senha" autocomplete="new-password">
+      <button type="submit" id="recoveryBtn" style="width:100%;margin-top:16px">Salvar nova senha e entrar</button>
+    </form>
+    <p class="small login-help">Primeira vez aqui? Preencha e-mail e senha e toque em <strong>Criar conta</strong>. Depois, use o mesmo login em qualquer celular. Esqueceu a senha? Toque em <strong>Esqueci minha senha</strong> que enviamos um link para o seu e-mail.</p>
   </main>
   <p class="login-signature">Desenvolvido por <strong>@pedrohenrique739</strong></p>
   </div>
@@ -175,15 +204,18 @@ body.locked{overflow:hidden}
       <div>
         <h1>Controle de Rotas e abastecimento</h1>
         <p class="hero-sub">Km, combustível e saldo do mês</p>
+        <span class="version-chip">Versão 2.0</span>
       </div>
       <button type="button" id="signOutBtn" class="small" onclick="signOut()">Sair</button>
     </div>
-    <div class="row" style="margin-top:18px"><span class="badge"><span class="dot" id="statusDot"></span><span id="statusText">Conectando…</span></span></div>
+    <div class="row" style="margin-top:18px">
+      <span class="badge"><span class="dot" id="statusDot"></span><span id="statusText">Conectando…</span></span>
+      <button type="button" class="badge" id="syncBadge" onclick="syncNow(true)" aria-label="Estado da sincronização. Toque para sincronizar agora."><span id="syncText">Sincronização…</span></button>
+    </div>
   </header>
 
-  <!-- APP -->
   <section id="app">
-    <div id="alerts"></div>
+    <div id="alerts" aria-live="polite"></div>
 
     <!-- DASHBOARD -->
     <div class="section active" data-sec="dashboard">
@@ -196,62 +228,89 @@ body.locked{overflow:hidden}
       <div class="glass card" style="margin-top:16px">
         <h3 style="margin-top:0">Configuração rápida</h3>
         <div class="grid grid3">
-          <div><label for="confMotorista">Motorista</label><input id="confMotorista" placeholder="Seu nome"></div>
+          <div><label for="confMotorista">Motorista</label><input id="confMotorista" placeholder="Seu nome" autocomplete="name"></div>
           <div><label for="confVeiculo">Veículo / Placa</label><input id="confVeiculo" placeholder="Ex.: Onix • ABC1D23"></div>
-          <div><label for="confAdiant">Adiantamento do mês (R$)</label><input id="confAdiant" type="number" step="0.01" placeholder="0,00"></div>
+          <div><label for="confAdiant">Adiantamento do mês (R$)</label><input id="confAdiant" type="text" inputmode="decimal" placeholder="Ex.: 1.500,00"></div>
         </div>
-        <div class="row" style="margin-top:12px"><button type="button" onclick="saveConfig()">Salvar configuração</button><span class="small" id="configMsg" role="status"></span>
-        <button type="button" class="secondary" onclick="exportJSON()">Exportar JSON</button>
-        <button type="button" class="secondary" onclick="exportCSV()">Exportar CSV</button>
-        <label class="btn secondary" style="cursor:pointer">Importar JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label></div>
-        <p class="small" id="importMsg" role="status"></p>
+        <div class="row" style="margin-top:12px"><button type="button" id="saveConfigBtn" onclick="saveConfig()">Salvar configuração</button><span class="msg" id="configMsg" role="status" aria-live="polite"></span></div>
+        <hr>
+        <h3>Backup dos seus dados</h3>
+        <p class="small" id="backupInfo">O app guarda uma cópia automática neste aparelho e sincroniza com a nuvem. Exporte um arquivo de vez em quando para ter uma cópia fora do celular.</p>
+        <div class="row">
+          <button type="button" class="secondary" onclick="exportJSON()">Exportar backup (JSON)</button>
+          <button type="button" class="secondary" onclick="exportCSV()">Exportar planilha (CSV)</button>
+          <label class="btn secondary" style="cursor:pointer">Importar backup<input type="file" accept=".json,application/json" style="display:none" onchange="importJSON(event)" aria-label="Importar arquivo de backup JSON"></label>
+        </div>
+        <p class="msg" id="importMsg" role="status" aria-live="polite"></p>
       </div>
     </div>
 
     <!-- ROTAS -->
     <div class="section" data-sec="rotas">
       <div class="glass card">
-        <h2>Nova rota</h2>
+        <h2 id="rotaFormTitle">Nova rota</h2>
+        <p class="small" id="rotaDraftNote" role="status" hidden></p>
         <div class="grid grid2">
           <div><label for="rData">Data</label><input id="rData" type="date"></div>
           <div><label for="rMotivo">Motivo</label><select id="rMotivo"><option>Suporte Técnico</option><option>Manutenção</option><option>Entrega</option><option>Vistoria</option><option>Outro</option></select></div>
           <div><label for="rOrigem">Origem</label><input id="rOrigem" list="locais" placeholder="Casa"><datalist id="locais"><option>Casa</option><option>SMTT</option><option>Terminal</option></datalist></div>
           <div><label for="rDestino">Destino</label><input id="rDestino" list="locais" placeholder="SMTT"></div>
-          <div><label for="rOdoIni">Odômetro inicial</label><input id="rOdoIni" type="number" step="0.1" placeholder="Preenche sozinho com o último final"></div>
-          <div><label for="rOdoFim">Odômetro final</label><input id="rOdoFim" type="number" step="0.1" placeholder="Ex.: 57024"></div>
+          <div><label for="rOdoIni">Odômetro inicial</label><input id="rOdoIni" type="text" inputmode="decimal" placeholder="Preenche sozinho com o último final"></div>
+          <div><label for="rOdoFim">Odômetro final</label><input id="rOdoFim" type="text" inputmode="decimal" placeholder="Ex.: 57024"></div>
         </div>
-        <label for="rObs">Observação</label><input id="rObs" placeholder="Opcional">
-        <label for="rFoto">Foto do odômetro</label><input id="rFoto" type="file" accept="image/*">
-        <div class="row" style="margin-top:14px"><button type="button" id="saveRotaBtn" onclick="addRota()">Salvar rota</button><span class="small" id="rotaMsg" role="status"></span></div>
+        <div class="row" style="margin-top:14px"><button type="button" id="saveRotaBtn" onclick="addRota()">Salvar rota</button><button type="button" id="cancelEditBtn" class="secondary" onclick="cancelEditRota()" hidden>Cancelar edição</button><span class="msg" id="rotaMsg" role="status" aria-live="polite"></span></div>
       </div>
-      <div class="glass card"><h2>Rotas salvas</h2><div id="listaRotas"><p>Nenhuma rota ainda.</p></div></div>
+      <div class="glass card">
+        <h2>Rotas salvas</h2>
+        <div class="filters" role="search" aria-label="Buscar e filtrar rotas">
+          <div class="grid grid2">
+            <div><label for="fRotaTexto">Buscar por origem ou destino</label><input id="fRotaTexto" type="search" placeholder="Ex.: SMTT" oninput="renderAll()"></div>
+            <div><label for="fRotaMotivo">Motivo</label><select id="fRotaMotivo" onchange="renderAll()"><option value="">Todos os motivos</option><option>Suporte Técnico</option><option>Manutenção</option><option>Entrega</option><option>Vistoria</option><option>Outro</option></select></div>
+            <div><label for="fRotaDe">De</label><input id="fRotaDe" type="date" onchange="renderAll()"></div>
+            <div><label for="fRotaAte">Até</label><input id="fRotaAte" type="date" onchange="renderAll()"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button type="button" class="small secondary" onclick="clearRotaFilters()">Limpar filtros</button><span class="small" id="rotaFilterInfo" role="status"></span></div>
+        </div>
+        <div id="listaRotas"><p>Nenhuma rota ainda.</p></div>
+      </div>
     </div>
 
     <!-- ABASTECIMENTO -->
     <div class="section" data-sec="abastecimento">
       <div class="glass card">
-        <h2>Novo abastecimento</h2>
+        <h2 id="abastFormTitle">Novo abastecimento</h2>
+        <p class="small" id="abastDraftNote" role="status" hidden></p>
         <div class="grid grid2">
           <div><label for="aData">Data</label><input id="aData" type="date"></div>
-          <div><label for="aPosto">Posto</label><input id="aPosto" placeholder="Nome do posto"></div>
-          <div><label for="aLitros">Litros</label><input id="aLitros" type="number" step="0.001" placeholder="Ex.: 10" oninput="calcAbast()"></div>
-          <div><label for="aValorLitro">Valor por litro (R$)</label><input id="aValorLitro" type="number" step="0.001" placeholder="Ex.: 7,29" oninput="calcAbast()"></div>
-          <div><label for="aTotal">Total (calculado)</label><input id="aTotal" readonly placeholder="R$ 0,00"></div>
-          <div><label for="aOdo">Odômetro</label><input id="aOdo" type="number" step="0.1" placeholder="Opcional"></div>
+          <div><label for="aLitros">Litros</label><input id="aLitros" type="text" inputmode="decimal" placeholder="Ex.: 10,5" oninput="calcAbast()"></div>
+          <div><label for="aValorLitro">Valor por litro (R$)</label><input id="aValorLitro" type="text" inputmode="decimal" placeholder="Ex.: 7,29" oninput="calcAbast()"></div>
+          <div><label for="aTotal">Total (R$) — calculado, pode ajustar</label><input id="aTotal" type="text" inputmode="decimal" placeholder="R$ 0,00" oninput="markTotalEdited()"></div>
+          <div><label for="aOdo">Odômetro</label><input id="aOdo" type="text" inputmode="decimal" placeholder="Opcional"></div>
         </div>
-        <label for="aFoto">Foto do cupom</label><input id="aFoto" type="file" accept="image/*">
-        <div class="row" style="margin-top:14px"><button type="button" id="saveAbastBtn" onclick="addAbast()">Salvar abastecimento</button><span class="small" id="abastMsg" role="status"></span></div>
+        <div class="row" style="margin-top:14px"><button type="button" id="saveAbastBtn" onclick="addAbast()">Salvar abastecimento</button><button type="button" id="cancelEditAbastBtn" class="secondary" onclick="cancelEditAbast()" hidden>Cancelar edição</button><span class="msg" id="abastMsg" role="status" aria-live="polite"></span></div>
       </div>
-      <div class="glass card"><h2>Abastecimentos salvos</h2><div id="listaAbast"><p>Nenhum abastecimento ainda.</p></div></div>
+      <div class="glass card">
+        <h2>Abastecimentos salvos</h2>
+        <div class="filters" role="search" aria-label="Buscar e filtrar abastecimentos">
+          <div class="grid grid2">
+            <div><label for="fAbastTexto">Buscar por valor, litros ou odômetro</label><input id="fAbastTexto" type="search" placeholder="Ex.: 345" oninput="renderAll()"></div>
+            <div><label for="fAbastMes">Mês</label><input id="fAbastMes" type="month" onchange="renderAll()"></div>
+            <div><label for="fAbastDe">De</label><input id="fAbastDe" type="date" onchange="renderAll()"></div>
+            <div><label for="fAbastAte">Até</label><input id="fAbastAte" type="date" onchange="renderAll()"></div>
+          </div>
+          <div class="row" style="margin-top:10px"><button type="button" class="small secondary" onclick="clearAbastFilters()">Limpar filtros</button><span class="small" id="abastFilterInfo" role="status"></span></div>
+        </div>
+        <div id="listaAbast"><p>Nenhum abastecimento ainda.</p></div>
+      </div>
     </div>
 
     <!-- FECHAMENTO -->
     <div class="section" data-sec="fechamento">
       <div class="glass card">
         <h2>Fechamento mensal por motivo</h2>
-        <label for="fMes">Mês</label><input id="fMes" type="month">
+        <label for="fMes">Mês</label><input id="fMes" type="month" onchange="renderFechamento()">
         <div id="fechamentoOut" style="margin-top:12px"></div>
-        <div class="row" style="margin-top:12px"><button type="button" onclick="renderFechamento()">Atualizar fechamento</button><button type="button" class="secondary" onclick="exportCSV()">Exportar CSV do mês</button></div>
+        <div class="row" style="margin-top:12px"><button type="button" onclick="renderFechamento()">Atualizar fechamento</button><button type="button" class="secondary" onclick="exportCSV()">Exportar CSV</button></div>
       </div>
     </div>
 
@@ -260,16 +319,104 @@ body.locked{overflow:hidden}
       <div class="glass card">
         <h2>Mensagem para WhatsApp</h2>
         <div class="grid grid2">
-          <div><label for="wData">Data do relatório</label><input id="wData" type="date"></div>
-          <div><label for="wDestino">Destino (DDD + número, só para abrir direto)</label><input id="wDestino" placeholder="Ex.: 5579999999999"></div>
+          <div><label for="wData">Data do relatório</label><input id="wData" type="date" onchange="refreshWhats()"></div>
+          <div><label for="wDestino">Destino (DDD + número, só para abrir direto)</label><input id="wDestino" type="tel" inputmode="tel" placeholder="Ex.: 5579999999999"></div>
         </div>
         <label for="wTexto">Prévia da mensagem</label><textarea id="wTexto" readonly></textarea>
-        <div class="row" style="margin-top:12px"><button type="button" onclick="refreshWhats()">Atualizar prévia</button><button type="button" onclick="openWhats()">Abrir no WhatsApp</button><button type="button" class="secondary" onclick="copyWhats()">Copiar mensagem</button></div>
+        <div class="row" style="margin-top:12px"><button type="button" onclick="refreshWhats()">Atualizar prévia</button><button type="button" onclick="openWhats()">Abrir no WhatsApp</button><button type="button" class="secondary" onclick="copyWhats()">Copiar mensagem</button><span class="msg" id="whatsMsg" role="status" aria-live="polite"></span></div>
+      </div>
+    </div>
+
+    <!-- MAIS -->
+    <div class="section" data-sec="mais">
+      <div class="glass card">
+        <h2>Mais</h2>
+        <p><strong>Controle de Rotas e abastecimento — versão 2.0</strong></p>
+        <p class="small" id="maisContaInfo"></p>
+        <div class="row">
+          <button type="button" class="secondary" onclick="syncNow(true)">Sincronizar agora</button>
+          <button type="button" class="secondary" onclick="exportJSON()">Exportar backup (JSON)</button>
+          <button type="button" class="secondary" onclick="restoreLocalSnapshot()">Restaurar cópia automática deste aparelho</button>
+        </div>
+        <p class="msg" id="maisMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="glass card">
+        <h2>O que mudou na versão 2.0</h2>
+        <details open>
+          <summary>Novidades desta versão</summary>
+          <ul>
+            <li><strong>Funciona sem internet:</strong> rota, abastecimento e configuração salvam na hora neste aparelho e sincronizam sozinhos quando o sinal volta, sem duplicar e sem perder lançamento se o app fechar no meio.</li>
+            <li><strong>Atualiza entre aparelhos:</strong> ao voltar para o app, a lista busca o que foi lançado no outro celular.</li>
+            <li><strong>Desfazer exclusão:</strong> excluiu errado? Toque em Desfazer nos segundos seguintes.</li>
+            <li><strong>Rascunho automático:</strong> o que você estava digitando volta quando reabrir o app.</li>
+            <li><strong>Busca e filtros</strong> em rotas e abastecimentos, por texto, motivo e período.</li>
+            <li><strong>Editar abastecimento</strong>, além de editar rota.</li>
+            <li><strong>Avisos antes de salvar</strong> número estranho, como odômetro final menor que o inicial ou salto improvável de km. Erros sempre em português, dizendo o que fazer.</li>
+            <li><strong>Recuperar senha</strong> pelo e-mail, direto na tela de entrada.</li>
+            <li><strong>Backup reforçado:</strong> cópia automática neste aparelho, lembrete de exportar, importação sem duplicar.</li>
+            <li><strong>Histórico simples</strong> em cada lançamento: quando foi criado e editado.</li>
+            <li><strong>Privacidade (LGPD)</strong>, diagnóstico para enviar se algo quebrar e verificação automática das contas, aqui na aba Mais.</li>
+            <li><strong>Acessibilidade:</strong> botões maiores, contraste conferido, fonte do sistema e leitura por leitor de tela.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="glass card">
+        <h2>Privacidade</h2>
+        <details>
+          <summary>Quais dados o app guarda e para quê</summary>
+          <p>O app guarda somente o que você lança: <strong>rotas</strong> (data, origem, destino, odômetros e motivo), <strong>abastecimentos</strong> (data, litros, preço e odômetro), sua <strong>configuração</strong> (nome do motorista, veículo/placa, adiantamento e número de WhatsApp de destino, se você preencher) e o <strong>e-mail da sua conta</strong> para login. A finalidade é uma só: controlar seus km, combustível, saldo e fechamento.</p>
+        </details>
+        <details>
+          <summary>Onde os dados ficam</summary>
+          <p>Na <strong>nuvem da sua conta</strong> (banco de dados Supabase, com trava que só deixa você ver e alterar os seus registros) e em uma <strong>cópia neste aparelho</strong>, que serve para o app funcionar sem internet e não perder lançamento. A cópia do aparelho inclui a fila de sincronização, rascunhos e um registro local de erros sem conteúdo dos seus lançamentos. Nada é vendido nem compartilhado com terceiros. A mensagem de WhatsApp só sai do app quando você toca em abrir ou copiar.</p>
+        </details>
+        <details>
+          <summary>Seus direitos: exportar e excluir</summary>
+          <p>Você pode <strong>exportar tudo</strong> a qualquer momento em backup JSON ou planilha CSV, e <strong>excluir seus dados</strong> no cartão “Conta e exclusão” abaixo. Excluir apaga rotas, abastecimentos e configuração da nuvem e a cópia deste aparelho. Se precisar de ajuda com seus dados, fale com quem desenvolveu o app: <strong>@pedrohenrique739</strong>.</p>
+        </details>
+      </div>
+
+      <div class="glass card">
+        <h2>Conta e exclusão</h2>
+        <h3>Alterar senha</h3>
+        <label for="newPass">Nova senha (mínimo 6 caracteres)</label>
+        <input id="newPass" type="password" placeholder="Nova senha" autocomplete="new-password">
+        <div class="row" style="margin-top:12px"><button type="button" class="secondary" onclick="changePassword()">Salvar nova senha</button><span class="msg" id="passMsg" role="status" aria-live="polite"></span></div>
+        <hr>
+        <h3>Excluir meus dados</h3>
+        <p>Apaga <strong>todas</strong> as suas rotas, abastecimentos e configuração da nuvem e a cópia deste aparelho, e encerra a sessão. Não tem volta: exporte um backup antes se quiser guardar uma cópia. A conta de login em si (e-mail e senha) só pode ser removida pelo painel do serviço de nuvem; depois da exclusão dos dados ela fica vazia, sem nenhum lançamento seu.</p>
+        <label for="deleteConfirm">Para confirmar, digite EXCLUIR</label>
+        <input id="deleteConfirm" type="text" placeholder="EXCLUIR" autocomplete="off">
+        <div class="row" style="margin-top:12px"><button type="button" class="danger" id="deleteDataBtn" onclick="deleteMyData()">Excluir meus dados e sair</button><span class="msg" id="deleteMsg" role="status" aria-live="polite"></span></div>
+      </div>
+
+      <div class="glass card">
+        <h2>Diagnóstico</h2>
+        <p>Se algo quebrar, copie o diagnóstico e envie para quem cuida do app. Ele traz a versão, o estado da sincronização e os erros recentes, <strong>sem</strong> seus lançamentos, e-mail ou senha.</p>
+        <ul class="diag-list" id="diagList"></ul>
+        <div class="row">
+          <button type="button" class="secondary" onclick="copyDiagnostic()">Copiar diagnóstico</button>
+          <button type="button" class="secondary" onclick="shareDiagnostic()">Compartilhar diagnóstico</button>
+          <button type="button" class="secondary" onclick="clearErrorLog()">Limpar registro de erros</button>
+        </div>
+        <p class="msg" id="diagMsg" role="status" aria-live="polite"></p>
+        <hr>
+        <h3>Verificação das contas</h3>
+        <p>Confere km, consumo, saldo, fila offline sem duplicar, desfazer, rascunho, filtros e validações, sem mexer nos seus dados.</p>
+        <div class="row"><button type="button" class="secondary" onclick="runSelfTests()">Verificar o app agora</button><span class="msg" id="testMsg" role="status" aria-live="polite"></span></div>
+        <ul class="test-list" id="testList" style="margin-top:12px"></ul>
       </div>
     </div>
   </section>
 
-  <footer class="signature">Desenvolvido por <strong>@pedrohenrique739</strong></footer>
+  <footer class="signature">Controle de Rotas e abastecimento • Versão 2.0<br>Desenvolvido por <strong>@pedrohenrique739</strong></footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <p id="toastText"></p>
+  <button type="button" id="toastUndoBtn" onclick="undoDelete()">Desfazer</button>
 </div>
 
 <nav class="tabs" aria-label="Navegação do app">
@@ -278,6 +425,7 @@ body.locked{overflow:hidden}
   <button type="button" aria-selected="false" onclick="showSec('abastecimento',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h14"/><path d="M15 9h2a2 2 0 0 1 2 2v4a2 2 0 0 0 4 0V9.8a2 2 0 0 0-.6-1.4L19 5"/><path d="M8 7h4v4H8z"/></svg>Abastecer</button>
   <button type="button" aria-selected="false" onclick="showSec('fechamento',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Fechamento</button>
   <button type="button" aria-selected="false" onclick="showSec('whatsapp',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12Z"/><path d="M8.8 9.2c.4 3 3 5.6 6 6l1.7-1.7 2.3.9c-.2 1.4-1.3 2.2-2.8 2-4.9-.7-8.9-4.7-9.6-9.6-.2-1.5.6-2.6 2-2.8l.9 2.3-1.5 1.9Z" fill="currentColor" stroke="none"/></svg>WhatsApp</button>
+  <button type="button" aria-selected="false" onclick="showSec('mais',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>Mais</button>
 </nav>
 </div>
 
@@ -286,29 +434,408 @@ body.locked{overflow:hidden}
 var SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
 var SUPABASE_ANON_KEY = "SUA_CHAVE_PUBLICAVEL";
 // ======================================================
+var APP_VERSION = "2.0";
+var UNDO_MS = 9000;
 
 var sb = null, currentUser = null, connectedSignature = '', loadPromise = null, loadUserId = '';
 var state = { rotas: [], abastecimentos: [], config: { motorista:"", veiculo:"", adiantamento:0, whatsapp:"" } };
+var editingRotaId = null, editingAbastId = null;
+var queue = [], trash = [], syncing = false, lastSyncAt = null, lastSyncError = '';
+var offlineUnlock = false, realtimeChannel = null, refreshTimer = null, toastTimer = null;
+var confirmArmed = { rota:'', abast:'' };
+var totalEditedManually = false;
+var draftsRestoredFor = '';
+
 function localISO(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
 var today = new Date(); var iso = localISO(today);
+function refreshToday(){ today = new Date(); iso = localISO(today); }
 document.getElementById('rData').value = iso; document.getElementById('aData').value = iso;
 document.getElementById('wData').value = iso; document.getElementById('fMes').value = iso.slice(0,7);
 
 function fmt(n){ return (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
-function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function routeKm(r){ if(r && r.km!=null && r.km!=='') return +r.km || 0; if(r && r.odometro_final!=null && r.odometro_inicial!=null) return (+r.odometro_final||0) - (+r.odometro_inicial||0); return 0; }
-function fuelTotal(a){ return a && a.valor_total!=null && a.valor_total!=='' ? +a.valor_total || 0 : ((+a.litros||0) * (+a.valor_litro||0)); }
-function clearState(){ state = { rotas: [], abastecimentos: [], config: { motorista:"", veiculo:"", adiantamento:0, whatsapp:"" } }; ['confMotorista','confVeiculo','confAdiant','wDestino'].forEach(function(id){ document.getElementById(id).value=''; }); renderAll(); }
-function showSec(name, btn){
-  if(!requireLogin()) return;
-  document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.dataset.sec===name); });
-  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
-  if(btn){ btn.classList.add('active'); btn.setAttribute('aria-selected','true'); }
-  if(name==='whatsapp') refreshWhats(); if(name==='fechamento') renderFechamento();
-  document.getElementById('app').scrollIntoView({behavior:'smooth'});
+function parseBRNumber(v){
+  if(v==null) return NaN;
+  if(typeof v === 'number') return v;
+  var t = String(v).trim().replace(/R\$\s*/gi,'').replace(/\s+/g,'');
+  if(!t) return NaN;
+  if(t.indexOf(',') !== -1) t = t.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g,'');
+  return Number(t);
 }
-function setStatus(on, txt){ document.getElementById('statusDot').className = 'dot'+(on?' on':''); document.getElementById('statusText').textContent = txt; }
+function fmtMoneyInput(n){ return (Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtNum(n){ return (Number(n)||0).toLocaleString('pt-BR'); }
+function splitVeiculoPlaca(v){
+  var t = String(v||'').trim();
+  var parts = t.split(/\s*•\s*|\s*\/\s*/);
+  if(parts.length > 1) return { veiculo: parts[0].trim(), placa: parts.slice(1).join(' ').trim() };
+  return { veiculo: t, placa: '' };
+}
+function joinVeiculoPlaca(veiculo, placa){ return (veiculo||'') + (placa ? ' • ' + placa : ''); }
+function setMsg(id, text, type){ var m = document.getElementById(id); if(!m) return; m.textContent = text; m.className = 'msg' + (type ? ' ' + type : ''); }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function routeKm(r){ if(r && r.odometro_final!=null && r.odometro_inicial!=null && r.odometro_final!=='' && r.odometro_inicial!=='') return (+r.odometro_final||0) - (+r.odometro_inicial||0); if(r && r.km!=null && r.km!=='') return +r.km || 0; return 0; }
+function fuelTotal(a){ if(a && a.valor_total!=null && a.valor_total!=='' && !a._pending) return +a.valor_total || 0; return Math.round(((+a.litros||0) * (+a.valor_litro||0)) * 100) / 100; }
+function monthOf(d){ return (d||'').slice(0,7); }
+function uuid(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  var b = new Uint8Array(16);
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+  else for(var i=0;i<16;i++) b[i] = Math.floor(Math.random()*256);
+  b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+  var h = Array.prototype.map.call(b, function(x){ return x.toString(16).padStart(2,'0'); }).join('');
+  return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+}
+function isUuid(v){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||'')); }
+function nowISO(){ return new Date().toISOString(); }
+function fmtDateBR(d){ if(!d) return ''; var p = String(d).slice(0,10).split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : String(d); }
+function fmtDateTimeBR(ts){
+  if(!ts) return '';
+  var d = new Date(ts); if(isNaN(d.getTime())) return '';
+  return d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+function validDateStr(d){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))) return false;
+  var p = d.split('-').map(Number);
+  if(p[0] < 2000 || p[0] > 2100) return false;
+  var dt = new Date(p[0], p[1]-1, p[2]);
+  return dt.getFullYear()===p[0] && dt.getMonth()===p[1]-1 && dt.getDate()===p[2];
+}
+function sortRecords(list){
+  return list.slice().sort(function(a,b){
+    var byDate = String(b.data||'').localeCompare(String(a.data||''));
+    if(byDate) return byDate;
+    return String(b.created_at||'').localeCompare(String(a.created_at||''));
+  });
+}
+function computeStats(rotas, abastecimentos, adiantamento, mes){
+  var rotasMes = rotas.filter(function(r){ return monthOf(r.data)===mes; });
+  var abMes = abastecimentos.filter(function(a){ return monthOf(a.data)===mes; });
+  var km = rotasMes.reduce(function(s,r){ return s + routeKm(r); },0);
+  var gasto = abMes.reduce(function(s,a){ return s + fuelTotal(a); },0);
+  var litros = abMes.reduce(function(s,a){ return s + (+a.litros||0); },0);
+  return {
+    rotasMes: rotasMes, abMes: abMes, km: km, gasto: gasto, litros: litros,
+    saldo: (+adiantamento||0) - gasto,
+    consumo: (litros>0 && km>0) ? km/litros : null,
+    custoKm: km>0 ? gasto/km : null
+  };
+}
 
+// ====== Erros sempre em português, com orientação ======
+function humanizeError(e, contexto){
+  var msg = (e && e.message) ? e.message : String(e || '');
+  var low = msg.toLowerCase();
+  var base = contexto || 'Não foi possível concluir';
+  if(low.indexOf('failed to fetch') !== -1 || low.indexOf('network') !== -1 || low.indexOf('load failed') !== -1)
+    return 'Sem internet no momento. O lançamento fica guardado neste aparelho e sincroniza sozinho quando o sinal voltar.';
+  if(low.indexOf('permission denied') !== -1 || low.indexOf('row-level security') !== -1 || low.indexOf('rls') !== -1)
+    return base + ': a nuvem recusou por permissão da conta. Saia e entre de novo com o mesmo e-mail; se continuar, envie o diagnóstico da aba Mais para quem cuida do app.';
+  if(low.indexOf('jwt') !== -1 || low.indexOf('token') !== -1 || low.indexOf('session') !== -1 || low.indexOf('not authenticated') !== -1)
+    return 'Sua sessão expirou. Entre de novo com seu e-mail e senha; nada do que está neste aparelho se perde.';
+  if(low.indexOf('duplicate key') !== -1 || low.indexOf('already exists') !== -1)
+    return base + ': este lançamento já existe na nuvem, então nada foi duplicado.';
+  if(low.indexOf('invalid input') !== -1 || low.indexOf('invalid uuid') !== -1 || low.indexOf('date/time') !== -1)
+    return base + ': algum valor está em formato inválido. Confira data e números e tente de novo.';
+  if(low.indexOf('rate limit') !== -1 || low.indexOf('too many') !== -1)
+    return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.';
+  if(low.indexOf('timeout') !== -1 || low.indexOf('timed out') !== -1)
+    return 'A nuvem demorou para responder. O lançamento fica guardado neste aparelho e a sincronização tenta de novo sozinha.';
+  return base + '. Tente de novo; se continuar, copie o diagnóstico na aba Mais e envie para quem cuida do app.';
+}
+function sanitizeForLog(text){
+  return String(text||'')
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[e-mail]')
+    .replace(/eyJ[A-Za-z0-9._-]+/g,'[token]')
+    .replace(/sb_(publishable|secret)_[A-Za-z0-9_-]+/g,'[chave]')
+    .slice(0,300);
+}
+function logError(contexto, e){
+  try{
+    var list = lsGet('cr2_errors', []);
+    list.unshift({ ts: nowISO(), contexto: String(contexto||''), erro: sanitizeForLog(e && e.message ? e.message : e) });
+    lsSet('cr2_errors', list.slice(0,50));
+  }catch(_){}
+  if(typeof renderDiag === 'function') renderDiag();
+}
+window.addEventListener('error', function(ev){ logError('erro na tela', ev.message || 'erro desconhecido'); });
+window.addEventListener('unhandledrejection', function(ev){ logError('erro inesperado', ev.reason); });
+
+// ====== Armazenamento local (cópia, fila, rascunhos) ======
+function lsGet(key, fallback){
+  try{ var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch(e){ return fallback; }
+}
+function lsSet(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch(e){ return false; }
+}
+function lsDel(key){ try{ localStorage.removeItem(key); }catch(e){} }
+function uidKey(prefix){ return prefix + '_' + (currentUser ? currentUser.id : 'sem-login'); }
+function saveCache(){
+  if(!currentUser) return;
+  lsSet(uidKey('cr2_cache'), { rotas: state.rotas, abastecimentos: state.abastecimentos, config: state.config, savedAt: nowISO() });
+}
+function loadCache(){
+  var c = lsGet(uidKey('cr2_cache'), null);
+  if(!c) return false;
+  state.rotas = Array.isArray(c.rotas) ? c.rotas : [];
+  state.abastecimentos = Array.isArray(c.abastecimentos) ? c.abastecimentos : [];
+  if(c.config) state.config = Object.assign(state.config, c.config);
+  applyConfigToForm(false);
+  return true;
+}
+function saveSnapshot(){
+  if(!currentUser) return;
+  lsSet(uidKey('cr2_snapshot'), { rotas: state.rotas, abastecimentos: state.abastecimentos, config: state.config, savedAt: nowISO(), versao: APP_VERSION });
+}
+function saveQueue(){ if(currentUser) lsSet(uidKey('cr2_queue'), queue); updateSyncUI(); }
+function loadQueue(){ queue = lsGet(uidKey('cr2_queue'), []); if(!Array.isArray(queue)) queue = []; }
+function saveTrash(){ if(currentUser) lsSet(uidKey('cr2_trash'), trash); }
+function loadTrash(){ trash = lsGet(uidKey('cr2_trash'), []); if(!Array.isArray(trash)) trash = []; }
+
+// Fila idempotente: mesmo registro nunca entra duas vezes; vale a última versão.
+function dedupeQueueOps(ops){
+  var out = [];
+  ops.forEach(function(op){
+    var key = op.table + ':' + (op.type === 'config' ? 'config' : op.id) + ':' + (op.type === 'delete' ? 'delete' : 'upsert');
+    out = out.filter(function(o){
+      var k = o.table + ':' + (o.type === 'config' ? 'config' : o.id) + ':' + (o.type === 'delete' ? 'delete' : 'upsert');
+      return k !== key;
+    });
+    out.push(op);
+  });
+  return out;
+}
+function enqueue(op){
+  op.opId = op.opId || uuid();
+  op.ts = op.ts || nowISO();
+  op.tries = op.tries || 0;
+  queue = dedupeQueueOps(queue.concat([op]));
+  saveQueue();
+}
+function pendingIds(table){
+  var ids = {};
+  queue.forEach(function(op){ if(op.table === table && op.type !== 'delete') ids[op.id] = 1; });
+  return ids;
+}
+function pendingDeleteIds(table){
+  var ids = {};
+  queue.forEach(function(op){ if(op.table === table && op.type === 'delete') ids[op.id] = 1; });
+  return ids;
+}
+function markPendingFlags(){
+  var pr = pendingIds('rotas'), pa = pendingIds('abastecimentos');
+  state.rotas.forEach(function(r){ r._pending = !!pr[r.id]; });
+  state.abastecimentos.forEach(function(a){ a._pending = !!pa[a.id]; });
+}
+function cleanPayload(table, rec){
+  var p = {};
+  if(table === 'rotas'){
+    p = { id: rec.id, user_id: currentUser.id, data: rec.data, origem: rec.origem, destino: rec.destino,
+      odometro_inicial: rec.odometro_inicial==null?null:+rec.odometro_inicial,
+      odometro_final: rec.odometro_final==null?null:+rec.odometro_final,
+      motivo: rec.motivo||'', observacao: rec.observacao||'', foto_odometro_url: rec.foto_odometro_url||'',
+      updated_at: rec.updated_at || nowISO() };
+    if(rec.created_at) p.created_at = rec.created_at;
+  } else if(table === 'abastecimentos'){
+    p = { id: rec.id, user_id: currentUser.id, data: rec.data, litros: +rec.litros, valor_litro: +rec.valor_litro,
+      posto: rec.posto||'', odometro: rec.odometro==null?null:+rec.odometro,
+      foto_cupom_url: rec.foto_cupom_url||'', updated_at: rec.updated_at || nowISO() };
+    if(rec.created_at) p.created_at = rec.created_at;
+  } else if(table === 'configuracoes'){
+    var vp = splitVeiculoPlaca(rec.veiculo||'');
+    p = { user_id: currentUser.id, motorista: rec.motorista||'', veiculo: vp.veiculo, placa: vp.placa,
+      adiantamento: +rec.adiantamento||0, whatsapp_destino: rec.whatsapp||'', updated_at: nowISO() };
+  }
+  return p;
+}
+function isNetworkError(e){
+  var low = String((e && e.message) || e || '').toLowerCase();
+  return low.indexOf('failed to fetch') !== -1 || low.indexOf('network') !== -1 || low.indexOf('load failed') !== -1 || !navigator.onLine;
+}
+
+// ====== Sincronização: envia a fila sem duplicar (upsert pelo id do aparelho) ======
+async function processQueue(manual){
+  if(syncing || !currentUser) return;
+  if(!queue.length){ updateSyncUI(); return; }
+  if(!navigator.onLine){ updateSyncUI(); return; }
+  if(!sb){ connectSupabase(); return; }
+  syncing = true; updateSyncUI();
+  var hadError = false;
+  try{
+    var sess = await sb.auth.getSession();
+    if(!sess.data || !sess.data.session){
+      lastSyncError = 'Sessão expirada. Entre de novo para sincronizar; os lançamentos continuam guardados neste aparelho.';
+      hadError = true;
+      return;
+    }
+    offlineUnlock = false;
+    while(queue.length){
+      var op = queue[0];
+      try{
+        var r;
+        if(op.type === 'delete'){
+          r = await sb.from(op.table).delete().eq('id', op.id).eq('user_id', currentUser.id);
+        } else if(op.type === 'config'){
+          r = await sb.from('configuracoes').upsert(op.payload, { onConflict:'user_id' }).select().single();
+          if(!r.error && r.data && !queue.some(function(o){ return o !== op && o.type === 'config'; })){
+            state.config = { motorista:r.data.motorista||'', veiculo:joinVeiculoPlaca(r.data.veiculo, r.data.placa), adiantamento:+r.data.adiantamento||0, whatsapp:r.data.whatsapp_destino||'' };
+          }
+        } else {
+          r = await sb.from(op.table).upsert(op.payload, { onConflict:'id' }).select().single();
+          if(!r.error && r.data){
+            var list = op.table === 'rotas' ? state.rotas : state.abastecimentos;
+            var idx = list.findIndex(function(x){ return String(x.id) === String(op.id); });
+            var newerPending = queue.some(function(o){ return o !== op && o.table === op.table && String(o.id) === String(op.id); });
+            if(idx >= 0 && !newerPending) list[idx] = r.data;
+          }
+        }
+        if(r.error) throw r.error;
+        queue.shift();
+        saveQueue();
+      }catch(e){
+        // Banco sem coluna nova (ex.: updated_at): tira a coluna e tenta de novo, sem travar a fila.
+        var emsg = String((e && e.message) || e || '');
+        var colMatch = emsg.match(/'(updated_at|created_at)' column/) || emsg.match(/column [a-z_.]*?(updated_at|created_at)/);
+        if(colMatch && op.payload && op.payload[colMatch[1]] !== undefined){
+          delete op.payload[colMatch[1]];
+          saveQueue();
+          continue;
+        }
+        op.tries = (op.tries||0) + 1;
+        op.lastError = sanitizeForLog(e && e.message ? e.message : e);
+        saveQueue();
+        logError('sincronização ' + op.table, e);
+        lastSyncError = humanizeError(e, 'Não foi possível sincronizar agora');
+        hadError = true;
+        if(isNetworkError(e)) break;
+        // Erro de um item não trava os outros: gira a fila uma vez e para se repetir.
+        if(op.tries >= 3){ queue.push(queue.shift()); saveQueue(); break; }
+        break;
+      }
+    }
+    if(!queue.length){
+      lastSyncAt = nowISO(); lastSyncError = '';
+      if(currentUser) lsSet(uidKey('cr2_last_sync'), lastSyncAt);
+      markPendingFlags(); saveCache(); saveSnapshot(); renderAll();
+      loadAll({ quiet:true });
+    }
+  }catch(e){
+    logError('sincronização', e);
+    lastSyncError = humanizeError(e, 'Não foi possível sincronizar agora');
+    hadError = true;
+  }finally{
+    syncing = false;
+    markPendingFlags(); saveCache(); updateSyncUI(); renderAll();
+    if(manual && !hadError && !queue.length) setMsg('maisMsg', 'Tudo sincronizado com a nuvem.', 'ok');
+    if(manual && queue.length) setMsg('maisMsg', lastSyncError || 'Ainda há lançamentos aguardando sincronização. Eles estão guardados neste aparelho.', 'warn');
+  }
+}
+function syncNow(manual){
+  if(!requireLogin()) return;
+  if(!navigator.onLine){
+    setMsg('maisMsg', 'Sem internet agora. Os lançamentos ficam guardados neste aparelho e sincronizam sozinhos quando o sinal voltar.', 'warn');
+    updateSyncUI();
+    return;
+  }
+  processQueue(manual).then(function(){ loadAll({ quiet:true }); });
+}
+function updateSyncUI(){
+  var el = document.getElementById('syncText');
+  if(!el) return;
+  var n = queue.length;
+  if(!currentUser){ el.textContent = 'Sincronização…'; return; }
+  if(!navigator.onLine){
+    el.textContent = n ? ('Sem internet • ' + n + (n===1?' lançamento guardado':' lançamentos guardados') + ' neste aparelho') : 'Sem internet • mostrando a cópia deste aparelho';
+  } else if(syncing){
+    el.textContent = 'Sincronizando…';
+  } else if(n){
+    el.textContent = n + (n===1?' lançamento pendente':' lançamentos pendentes') + ' • toque para tentar agora';
+  } else if(lastSyncError){
+    el.textContent = 'Sincronização com problema • toque para tentar de novo';
+  } else {
+    el.textContent = 'Sincronizado' + (lastSyncAt ? ' às ' + new Date(lastSyncAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}) : '');
+  }
+  var dot = document.getElementById('statusDot');
+  if(dot) dot.className = 'dot' + (navigator.onLine ? ' on' : ' off');
+  renderDiag();
+}
+function setStatus(on, txt){
+  document.getElementById('statusDot').className = 'dot' + (on ? ' on' : ' off');
+  document.getElementById('statusText').textContent = txt;
+}
+
+// ====== Carregamento com cache offline e fusão sem apagar pendentes ======
+function mergeServerList(serverList, table){
+  var trashIds = {};
+  trash.forEach(function(t){ if(t.table === table) trashIds[t.record.id] = 1; });
+  var delIds = pendingDeleteIds(table);
+  var byId = {};
+  (serverList||[]).forEach(function(r){ byId[r.id] = r; });
+  // Versão pendente deste aparelho vence na tela até sincronizar (nada some em silêncio).
+  queue.forEach(function(op){
+    if(op.table === table && op.type === 'upsert'){
+      var local = (table === 'rotas' ? state.rotas : state.abastecimentos).filter(function(x){ return String(x.id)===String(op.id); })[0];
+      byId[op.id] = local || Object.assign({}, op.payload, { _pending:true });
+    }
+  });
+  var out = Object.keys(byId).map(function(id){ return byId[id]; })
+    .filter(function(r){ return !trashIds[r.id] && !delIds[r.id]; });
+  return sortRecords(out);
+}
+async function loadAll(opts){
+  opts = opts || {};
+  if(!currentUser){ renderAll(); return; }
+  if(!sb || !navigator.onLine){
+    if(!state.rotas.length && !state.abastecimentos.length) loadCache();
+    markPendingFlags(); renderAll(); updateSyncUI();
+    return;
+  }
+  if(loadPromise && loadUserId === currentUser.id) return loadPromise;
+  loadUserId = currentUser.id;
+  loadPromise = (async function(){
+    try{
+      var results = await Promise.all([
+        sb.from('rotas').select('*').order('data', {ascending:false}).order('created_at', {ascending:false}),
+        sb.from('abastecimentos').select('*').order('data', {ascending:false}).order('created_at', {ascending:false}),
+        sb.from('configuracoes').select('*').eq('user_id', currentUser.id).maybeSingle()
+      ]);
+      var r1 = results[0], r2 = results[1], r3 = results[2];
+      var errors = [r1.error, r2.error, r3.error].filter(Boolean);
+      if(errors.length) throw errors[0];
+      state.rotas = mergeServerList(r1.data || [], 'rotas');
+      state.abastecimentos = mergeServerList(r2.data || [], 'abastecimentos');
+      var configPending = queue.some(function(op){ return op.type === 'config'; });
+      if(r3.data && !configPending){
+        state.config = { motorista:r3.data.motorista||'', veiculo:joinVeiculoPlaca(r3.data.veiculo, r3.data.placa), adiantamento:+r3.data.adiantamento||0, whatsapp:r3.data.whatsapp_destino||'' };
+        applyConfigToForm(false);
+      }
+      offlineUnlock = false;
+      lastSyncAt = nowISO(); lsSet(uidKey('cr2_last_sync'), lastSyncAt);
+      markPendingFlags(); saveCache(); saveSnapshot();
+      setStatus(true, 'Conectado na nuvem como ' + currentUser.email);
+    }catch(e){
+      logError('carregar dados', e);
+      if(!state.rotas.length && !state.abastecimentos.length) loadCache();
+      markPendingFlags();
+      setStatus(false, 'Sem conexão com a nuvem • mostrando a cópia deste aparelho');
+      if(!opts.quiet) lastSyncError = humanizeError(e, 'Não foi possível carregar da nuvem agora');
+    }
+    renderAll(); updateSyncUI();
+  })();
+  try{ await loadPromise; } finally { loadPromise = null; loadUserId = ''; }
+}
+function applyConfigToForm(force){
+  if(!force && typeof configDraftActive !== 'undefined' && configDraftActive) return;
+  var fields = { confMotorista: state.config.motorista||'', confVeiculo: state.config.veiculo||'',
+    confAdiant: fmtMoneyInput(state.config.adiantamento||0), wDestino: state.config.whatsapp||'' };
+  Object.keys(fields).forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && (force || document.activeElement !== el)) el.value = fields[id];
+  });
+}
+</script>
+<script>
 // ====== Trava de login: sem sessão válida, o app inteiro fica inacessível ======
 var loginEnabled = false, authLoading = false;
 function gateVisible(){ return !document.getElementById('loginGate').hidden; }
@@ -319,7 +846,7 @@ function setLoginMessage(text, type){
 }
 function applyLoginEnabled(){
   var dis = !loginEnabled || authLoading;
-  ['loginEmail','loginPass','loginBtn','loginSignUpBtn','loginPassToggle'].forEach(function(id){
+  ['loginEmail','loginPass','loginBtn','loginSignUpBtn','loginPassToggle','loginForgotBtn'].forEach(function(id){
     document.getElementById(id).disabled = dis;
   });
   document.getElementById('loginRetryBtn').disabled = authLoading;
@@ -330,6 +857,7 @@ function setAuthLoading(loading, action){
   document.getElementById('loginForm').setAttribute('aria-busy', loading ? 'true' : 'false');
   document.getElementById('loginBtn').textContent = (loading && action !== 'signup') ? 'Entrando…' : 'Entrar';
   document.getElementById('loginSignUpBtn').textContent = (loading && action === 'signup') ? 'Criando conta…' : 'Criar conta';
+  document.getElementById('loginForgotBtn').textContent = (loading && action === 'forgot') ? 'Enviando…' : 'Esqueci minha senha';
   applyLoginEnabled();
 }
 function lockShell(){
@@ -337,6 +865,7 @@ function lockShell(){
   document.getElementById('loginGate').hidden = false;
   var shell = document.getElementById('appShell');
   shell.hidden = true; shell.inert = true; shell.setAttribute('aria-hidden','true');
+  hideToast();
 }
 function lockApp(message, type, showRetry, focusEmail){
   lockShell();
@@ -355,7 +884,15 @@ function setGateChecking(text){
 }
 function unlockApp(user, focusApp){
   if(!user) return;
+  var changed = !currentUser || currentUser.id !== user.id;
   currentUser = user;
+  if(changed){
+    loadQueue(); loadTrash();
+    lastSyncAt = lsGet(uidKey('cr2_last_sync'), null);
+    loadCache();
+    scheduleTrashFinalize();
+    restoreDrafts();
+  }
   document.body.classList.remove('locked');
   document.getElementById('loginGate').hidden = true;
   var shell = document.getElementById('appShell');
@@ -363,7 +900,8 @@ function unlockApp(user, focusApp){
   document.getElementById('loginEmail').value = user.email || '';
   document.getElementById('loginPass').value = '';
   setAuthLoading(false);
-  setStatus(true, 'Conectado na nuvem como ' + user.email);
+  setStatus(navigator.onLine, navigator.onLine ? ('Conectado na nuvem como ' + user.email) : ('Sem internet • ' + user.email + ' (cópia deste aparelho)'));
+  updateSyncUI(); renderAll();
   if(focusApp){
     var h = document.querySelector('#appShell h1');
     if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
@@ -381,24 +919,20 @@ function authErrorPT(error, action){
   if(low.indexOf('email not confirmed') !== -1) return 'Seu e-mail ainda não foi confirmado. Confira sua caixa de entrada, confirme o cadastro e depois tente entrar.';
   if(low.indexOf('already registered') !== -1 || low.indexOf('already been registered') !== -1) return 'Este e-mail já tem conta. Toque em Entrar e use sua senha.';
   if(low.indexOf('password should be at least') !== -1 || low.indexOf('weak password') !== -1) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if(low.indexOf('same password') !== -1 || low.indexOf('different from the old') !== -1) return 'A nova senha precisa ser diferente da atual.';
   if(low.indexOf('invalid email') !== -1 || low.indexOf('unable to validate email') !== -1) return 'Digite um e-mail válido.';
   if(low.indexOf('rate limit') !== -1 || low.indexOf('too many requests') !== -1) return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.';
   if(low.indexOf('failed to fetch') !== -1 || low.indexOf('network') !== -1) return 'Sem conexão. Verifique sua internet e tente novamente.';
   if(low.indexOf('signups not allowed') !== -1 || low.indexOf('signup is disabled') !== -1) return 'A criação de contas está desativada. Entre com uma conta já criada.';
-  return 'Não foi possível ' + (action || 'concluir') + (msg ? ': ' + msg : '. Tente novamente.');
-}
-function setAuthMessage(text, type){
-  if(gateVisible()) setLoginMessage(text, type || 'info');
+  return 'Não foi possível ' + (action || 'concluir') + '. Tente novamente; se continuar, confira sua internet.';
 }
 function getCredentials(){
-  var email = document.getElementById('loginEmail').value.trim();
-  var pass = document.getElementById('loginPass').value;
-  return { email: email, pass: pass, fromGate: true };
+  return { email: document.getElementById('loginEmail').value.trim(), pass: document.getElementById('loginPass').value };
 }
 function validateCredentials(cred, isSignUp){
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cred.email)){ setAuthMessage('Digite um e-mail válido para continuar.', 'error'); return false; }
-  if(!cred.pass){ setAuthMessage('Digite sua senha para continuar.', 'error'); return false; }
-  if(isSignUp && cred.pass.length < 6){ setAuthMessage('A senha precisa ter pelo menos 6 caracteres.', 'error'); return false; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cred.email)){ setLoginMessage('Digite um e-mail válido para continuar.', 'error'); document.getElementById('loginEmail').focus(); return false; }
+  if(!cred.pass){ setLoginMessage('Digite sua senha para continuar.', 'error'); document.getElementById('loginPass').focus(); return false; }
+  if(isSignUp && cred.pass.length < 6){ setLoginMessage('A senha precisa ter pelo menos 6 caracteres.', 'error'); return false; }
   return true;
 }
 function submitLogin(event){ event.preventDefault(); signIn(); return false; }
@@ -415,14 +949,29 @@ function retryConnection(){
   setGateChecking('Conectando…');
   connectSupabase();
 }
-
 function ensureSupabaseLib(cb){
   if(window.supabase) return cb(true);
   if(!document.querySelector('script[data-supabase-fallback]')){ var s=document.createElement('script'); s.src='https://unpkg.com/@supabase/supabase-js@2.120.1/dist/umd/supabase.js'; s.integrity='sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7'; s.crossOrigin='anonymous'; s.setAttribute('data-supabase-fallback','1'); document.head.appendChild(s); }
   var tries = 0; var iv = setInterval(function(){ tries++; if(window.supabase){ clearInterval(iv); cb(true); } else if(tries >= 25){ clearInterval(iv); cb(false); } }, 200);
 }
+function rememberUser(user){
+  if(user) lsSet('cr2_last_user', { id: user.id, email: user.email || '' });
+}
+function tryOfflineUnlock(){
+  var last = lsGet('cr2_last_user', null);
+  if(!last || !last.id) return false;
+  var cache = lsGet('cr2_cache_' + last.id, null);
+  var q = lsGet('cr2_queue_' + last.id, []);
+  if(!cache && !(q && q.length)) return false;
+  offlineUnlock = true;
+  unlockApp({ id: last.id, email: last.email || '' });
+  setStatus(false, 'Sem internet • mostrando a cópia deste aparelho');
+  updateSyncUI();
+  return true;
+}
 async function restoreSession(){
   if(!sb){
+    if(tryOfflineUnlock()) return;
     lockApp('Não foi possível conectar. Verifique sua internet e toque em Tentar novamente.', 'error', true);
     return;
   }
@@ -431,8 +980,12 @@ async function restoreSession(){
     var r = await sb.auth.getSession();
     if(r.error) throw r.error;
     if(r.data && r.data.session && r.data.session.user){
+      rememberUser(r.data.session.user);
       unlockApp(r.data.session.user);
       await loadAll();
+      processQueue(false);
+    } else if(!navigator.onLine && tryOfflineUnlock()){
+      return;
     } else {
       currentUser = null;
       clearState();
@@ -440,6 +993,8 @@ async function restoreSession(){
       lockApp('Entre com seu e-mail e senha para acessar o app.');
     }
   }catch(e){
+    logError('verificar sessão', e);
+    if(tryOfflineUnlock()) return;
     currentUser = null;
     setStatus(false, 'Sem conexão');
     lockApp(authErrorPT(e, 'verificar sua sessão') + ' Toque em Tentar novamente.', 'error', true);
@@ -456,6 +1011,7 @@ function connectSupabase(){
   ensureSupabaseLib(function(ok){
     if(!ok){
       setStatus(false, 'Sem conexão');
+      if(tryOfflineUnlock()) return;
       lockApp('Não foi possível conectar. Verifique sua internet e toque em Tentar novamente.', 'error', true);
       return;
     }
@@ -464,23 +1020,37 @@ function connectSupabase(){
       sb = window.supabase.createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       connectedSignature = signature;
       sb.auth.onAuthStateChange(function(ev, session){
+        if(ev === 'PASSWORD_RECOVERY'){
+          lockShell();
+          document.getElementById('loginForm').hidden = true;
+          document.getElementById('recoveryForm').hidden = false;
+          setLoginEnabled(true);
+          setLoginMessage('Link de recuperação reconhecido. Defina sua nova senha abaixo.', 'ok');
+          document.getElementById('recoveryPass').focus();
+          if(session && session.user){ currentUser = session.user; rememberUser(session.user); }
+          return;
+        }
         if(session && session.user){
           var changed = !currentUser || currentUser.id !== session.user.id;
-          unlockApp(session.user);
-          if(changed) loadAll();
+          rememberUser(session.user);
+          if(gateVisible() && document.getElementById('recoveryForm').hidden) unlockApp(session.user);
+          else if(!gateVisible()) unlockApp(session.user);
+          if(changed){ loadAll(); processQueue(false); startRealtime(); }
         }
         if(ev === 'SIGNED_OUT'){
+          stopRealtime();
           currentUser = null;
           clearState();
           setStatus(true, 'Faça login para acessar o app');
           lockApp('Você saiu. Entre novamente para acessar o app.', 'info', false, true);
         }
       });
-      restoreSession();
+      restoreSession().then(function(){ if(currentUser) startRealtime(); });
     }catch(e){
+      logError('conectar', e);
       sb = null; connectedSignature = '';
       setStatus(false, 'Erro ao conectar');
-      if(!currentUser) lockApp('Erro ao conectar. Verifique sua internet e toque em Tentar novamente.', 'error', true);
+      if(!currentUser && !tryOfflineUnlock()) lockApp('Erro ao conectar. Verifique sua internet e toque em Tentar novamente.', 'error', true);
     }
   });
 }
@@ -489,335 +1059,1066 @@ async function signUp(){
   var cred = getCredentials();
   if(!validateCredentials(cred, true)) return;
   if(!sb){
-    setAuthMessage('Conectando… Aguarde um instante e toque em Criar conta novamente.', 'error');
+    setLoginMessage('Conectando… Aguarde um instante e toque em Criar conta novamente.', 'error');
     document.getElementById('loginRetryBtn').hidden = false;
     connectSupabase();
     return;
   }
   setAuthLoading(true, 'signup');
-  setAuthMessage('Criando sua conta…', 'info checking');
+  setLoginMessage('Criando sua conta…', 'info checking');
   try{
     var r = await sb.auth.signUp({ email: cred.email, password: cred.pass });
     if(r.error) throw r.error;
     if(r.data && r.data.session && r.data.user){
+      rememberUser(r.data.user);
       unlockApp(r.data.user, true);
-      await loadAll();
-    } else if(cred.fromGate){
-      lockApp('Conta criada. Confira seu e-mail para confirmar o cadastro e depois toque em Entrar.', 'ok');
+      await loadAll(); startRealtime();
     } else {
-      setAuthMessage('Conta criada. Confira seu e-mail para confirmar o cadastro e depois toque em Entrar.', 'ok');
+      lockApp('Conta criada. Confira seu e-mail para confirmar o cadastro e depois toque em Entrar.', 'ok');
     }
   }catch(e){
-    var text = authErrorPT(e, 'criar a conta');
-    if(cred.fromGate) lockApp(text, 'error'); else setAuthMessage(text, 'error');
-  }finally{
-    setAuthLoading(false);
-  }
+    logError('criar conta', e);
+    lockApp(authErrorPT(e, 'criar a conta'), 'error');
+  }finally{ setAuthLoading(false); }
 }
 async function signIn(){
   if(authLoading) return;
   var cred = getCredentials();
   if(!validateCredentials(cred, false)) return;
   if(!sb){
-    setAuthMessage('Conectando… Aguarde um instante e toque em Entrar novamente.', 'error');
+    setLoginMessage('Conectando… Aguarde um instante e toque em Entrar novamente.', 'error');
     document.getElementById('loginRetryBtn').hidden = false;
     connectSupabase();
     return;
   }
   setAuthLoading(true, 'signin');
-  setAuthMessage('Entrando…', 'info checking');
+  setLoginMessage('Entrando…', 'info checking');
   try{
     var r = await sb.auth.signInWithPassword({ email: cred.email, password: cred.pass });
     if(r.error) throw r.error;
+    rememberUser(r.data.user);
     unlockApp(r.data.user, true);
-    await loadAll();
+    await loadAll(); processQueue(false); startRealtime();
   }catch(e){
-    var text = authErrorPT(e, 'entrar');
-    if(cred.fromGate){
-      lockApp(text, 'error');
-      var passInput = document.getElementById('loginPass');
-      passInput.focus(); passInput.select();
+    logError('entrar', e);
+    lockApp(authErrorPT(e, 'entrar'), 'error');
+    var passInput = document.getElementById('loginPass');
+    passInput.focus(); passInput.select();
+  }finally{ setAuthLoading(false); }
+}
+async function forgotPassword(){
+  if(authLoading) return;
+  var email = document.getElementById('loginEmail').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    setLoginMessage('Digite seu e-mail no campo acima e toque em Esqueci minha senha de novo.', 'error');
+    document.getElementById('loginEmail').focus();
+    return;
+  }
+  if(!sb){
+    setLoginMessage('Conectando… Aguarde um instante e tente de novo.', 'error');
+    document.getElementById('loginRetryBtn').hidden = false;
+    connectSupabase();
+    return;
+  }
+  setAuthLoading(true, 'forgot');
+  setLoginMessage('Enviando o link de recuperação…', 'info checking');
+  try{
+    var r = await sb.auth.resetPasswordForEmail(email);
+    if(r.error) throw r.error;
+    lockApp('Se existir conta com esse e-mail, enviamos um link para criar uma nova senha. Confira sua caixa de entrada e também o spam.', 'ok');
+  }catch(e){
+    logError('recuperar senha', e);
+    lockApp(authErrorPT(e, 'enviar o link de recuperação'), 'error');
+  }finally{ setAuthLoading(false); }
+}
+async function submitNewPassword(event){
+  event.preventDefault();
+  var pass = document.getElementById('recoveryPass').value;
+  if(!pass || pass.length < 6){ setLoginMessage('A nova senha precisa ter pelo menos 6 caracteres.', 'error'); return false; }
+  if(!sb){ setLoginMessage('Sem conexão. Verifique sua internet e tente novamente.', 'error'); return false; }
+  var btn = document.getElementById('recoveryBtn');
+  btn.disabled = true; btn.textContent = 'Salvando…';
+  try{
+    var r = await sb.auth.updateUser({ password: pass });
+    if(r.error) throw r.error;
+    document.getElementById('recoveryPass').value = '';
+    document.getElementById('recoveryForm').hidden = true;
+    document.getElementById('loginForm').hidden = false;
+    var sess = await sb.auth.getSession();
+    if(sess.data && sess.data.session && sess.data.session.user){
+      rememberUser(sess.data.session.user);
+      unlockApp(sess.data.session.user, true);
+      await loadAll(); processQueue(false); startRealtime();
     } else {
-      setAuthMessage(text, 'error');
+      lockApp('Senha alterada. Entre com a nova senha.', 'ok');
     }
+  }catch(e){
+    logError('nova senha', e);
+    setLoginMessage(authErrorPT(e, 'salvar a nova senha'), 'error');
   }finally{
-    setAuthLoading(false);
+    btn.disabled = false; btn.textContent = 'Salvar nova senha e entrar';
+  }
+  return false;
+}
+async function changePassword(){
+  if(!requireLogin()) return;
+  var pass = document.getElementById('newPass').value;
+  if(!pass || pass.length < 6){ setMsg('passMsg', 'A nova senha precisa ter pelo menos 6 caracteres.', 'error'); return; }
+  if(!sb || !navigator.onLine){ setMsg('passMsg', 'Para trocar a senha precisa de internet. Tente de novo quando o sinal voltar.', 'error'); return; }
+  try{
+    var r = await sb.auth.updateUser({ password: pass });
+    if(r.error) throw r.error;
+    document.getElementById('newPass').value = '';
+    setMsg('passMsg', 'Senha alterada. Use a nova senha da próxima vez que entrar.', 'ok');
+  }catch(e){
+    logError('alterar senha', e);
+    setMsg('passMsg', authErrorPT(e, 'alterar a senha'), 'error');
   }
 }
 async function signOut(){
-  var btns = ['signOutBtn'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
-  btns.forEach(function(b){ b.disabled = true; b.textContent = 'Saindo…'; });
+  var btn = document.getElementById('signOutBtn');
+  var pendingBefore = queue.length;
+  btn.disabled = true; btn.textContent = 'Saindo…';
   var signOutError = null;
   try{
     if(sb){
       var r = await sb.auth.signOut();
       if(r.error) throw r.error;
     }
-  }catch(e){ signOutError = e; }
+  }catch(e){ signOutError = e; logError('sair', e); }
+  stopRealtime();
   currentUser = null;
   clearState();
   setStatus(!!sb, sb ? 'Faça login para acessar o app' : 'Sem conexão');
-  lockApp(signOutError
+  lockApp((signOutError
     ? 'Você saiu neste aparelho, mas houve um erro ao encerrar a sessão na nuvem. Entre novamente para acessar o app.'
-    : 'Você saiu. Entre novamente para acessar o app.', signOutError ? 'warn' : 'info', false, true);
-  btns.forEach(function(b){ b.disabled = false; b.textContent = 'Sair'; });
+    : 'Você saiu. Entre novamente para acessar o app.') +
+    (pendingBefore ? ' Há ' + pendingBefore + ' lançamento(s) guardado(s) neste aparelho aguardando sincronização; eles sincronizam quando você entrar de novo com a mesma conta.' : ''),
+    signOutError ? 'warn' : 'info', false, true);
+  btn.disabled = false; btn.textContent = 'Sair';
 }
-async function loadAll(){
-  if(!sb || !currentUser) { renderAll(); return; }
-  if(loadPromise && loadUserId === currentUser.id) return loadPromise;
-  loadUserId = currentUser.id;
-  loadPromise = (async function(){
-    var results = await Promise.all([
-      sb.from('rotas').select('*').order('data', {ascending:false}).order('created_at', {ascending:false}),
-      sb.from('abastecimentos').select('*').order('data', {ascending:false}).order('created_at', {ascending:false}),
-      sb.from('configuracoes').select('*').maybeSingle()
-    ]);
-    var r1 = results[0], r2 = results[1], r3 = results[2];
-    var errors = [r1.error, r2.error, r3.error].filter(Boolean);
-    if(r1.data) state.rotas = r1.data;
-    if(r2.data) state.abastecimentos = r2.data;
-    if(r3.data){
-      state.config = { motorista:r3.data.motorista||'', veiculo:(r3.data.veiculo||'')+(r3.data.placa?' • '+r3.data.placa:''), adiantamento:r3.data.adiantamento||0, whatsapp:r3.data.whatsapp_destino||'' };
-      document.getElementById('confMotorista').value = state.config.motorista;
-      document.getElementById('confVeiculo').value = state.config.veiculo;
-      document.getElementById('confAdiant').value = state.config.adiantamento;
-      document.getElementById('wDestino').value = state.config.whatsapp;
-    }
-    if(errors.length){
-      setStatus(false, 'Conectado, mas não consegui carregar seus dados. Feche e abra o app para tentar de novo.');
-    }
-    renderAll();
-  })();
-  try{ await loadPromise; } finally { loadPromise = null; loadUserId = ''; }
+function clearState(){
+  state = { rotas: [], abastecimentos: [], config: { motorista:"", veiculo:"", adiantamento:0, whatsapp:"" } };
+  queue = []; trash = [];
+  ['confMotorista','confVeiculo','confAdiant','wDestino'].forEach(function(id){ document.getElementById(id).value=''; });
+  editingRotaId = null; editingAbastId = null; draftsRestoredFor = '';
+  resetRotaForm(); resetAbastForm();
+  renderAll(); updateSyncUI();
 }
 
+// ====== Atualização entre aparelhos: foco, volta ao app, período e tempo real ======
+var lastRefreshAt = 0;
+function refreshFromCloud(reason){
+  if(!currentUser || document.hidden) return;
+  var now = Date.now();
+  if(now - lastRefreshAt < 8000 && reason !== 'online') return;
+  lastRefreshAt = now;
+  refreshToday();
+  if(navigator.onLine){ processQueue(false); loadAll({ quiet:true }); }
+  updateSyncUI();
+}
+window.addEventListener('online', function(){ updateSyncUI(); refreshFromCloud('online'); });
+window.addEventListener('offline', function(){ updateSyncUI(); renderAll(); });
+window.addEventListener('focus', function(){ refreshFromCloud('focus'); });
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) refreshFromCloud('visible'); });
+setInterval(function(){ if(currentUser && !document.hidden && navigator.onLine) refreshFromCloud('interval'); }, 45000);
+var realtimeReloadTimer = null;
+function startRealtime(){
+  if(!sb || !currentUser || realtimeChannel || typeof sb.channel !== 'function') return;
+  try{
+    var uid = currentUser.id;
+    var onChange = function(){
+      clearTimeout(realtimeReloadTimer);
+      realtimeReloadTimer = setTimeout(function(){ loadAll({ quiet:true }); }, 600);
+    };
+    realtimeChannel = sb.channel('cr2-' + uid)
+      .on('postgres_changes', { event:'*', schema:'public', table:'rotas', filter:'user_id=eq.' + uid }, onChange)
+      .on('postgres_changes', { event:'*', schema:'public', table:'abastecimentos', filter:'user_id=eq.' + uid }, onChange)
+      .on('postgres_changes', { event:'*', schema:'public', table:'configuracoes', filter:'user_id=eq.' + uid }, onChange)
+      .subscribe(function(status){
+        if(status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') logError('tempo real', 'canal ' + status + ' (a atualização periódica continua)');
+      });
+  }catch(e){ logError('tempo real', e); realtimeChannel = null; }
+}
+function stopRealtime(){
+  if(sb && realtimeChannel){ try{ sb.removeChannel(realtimeChannel); }catch(e){} }
+  realtimeChannel = null;
+}
+</script>
+<script>
+// ====== Rascunho automático dos formulários ======
+var configDraftActive = false;
+var DRAFT_FIELDS = {
+  rota: ['rData','rMotivo','rOrigem','rDestino','rOdoIni','rOdoFim'],
+  abast: ['aData','aLitros','aValorLitro','aTotal','aOdo'],
+  config: ['confMotorista','confVeiculo','confAdiant','wDestino']
+};
+function collectDraft(kind){
+  var d = {};
+  DRAFT_FIELDS[kind].forEach(function(id){ d[id] = document.getElementById(id).value; });
+  if(kind === 'rota') d._editingId = editingRotaId;
+  if(kind === 'abast'){ d._editingId = editingAbastId; d._totalEdited = totalEditedManually; }
+  return d;
+}
+function draftHasContent(kind, d){
+  if(!d) return false;
+  if(kind === 'rota') return !!(d.rOrigem || d.rDestino || d.rOdoFim || d._editingId);
+  if(kind === 'abast') return !!(d.aLitros || d.aValorLitro || d.aOdo || d._editingId);
+  if(kind === 'config') return !!(d.confMotorista || d.confVeiculo || d.confAdiant);
+  return false;
+}
+var draftTimers = {};
+function saveDraft(kind){
+  if(!currentUser) return;
+  clearTimeout(draftTimers[kind]);
+  draftTimers[kind] = setTimeout(function(){
+    var d = collectDraft(kind);
+    var key = uidKey('cr2_draft_' + kind);
+    if(draftHasContent(kind, d)) lsSet(key, d); else lsDel(key);
+    if(kind === 'config') configDraftActive = draftHasContent(kind, d);
+  }, 250);
+}
+function clearDraft(kind){
+  if(currentUser) lsDel(uidKey('cr2_draft_' + kind));
+  if(kind === 'config') configDraftActive = false;
+}
+function restoreDrafts(){
+  if(!currentUser || draftsRestoredFor === currentUser.id) return;
+  draftsRestoredFor = currentUser.id;
+  ['rota','abast','config'].forEach(function(kind){
+    var d = lsGet(uidKey('cr2_draft_' + kind), null);
+    if(!draftHasContent(kind, d)) return;
+    DRAFT_FIELDS[kind].forEach(function(id){ if(d[id] != null) document.getElementById(id).value = d[id]; });
+    if(kind === 'rota'){
+      if(d._editingId && state.rotas.some(function(r){ return String(r.id)===String(d._editingId); })){
+        editingRotaId = d._editingId;
+        document.getElementById('rotaFormTitle').textContent = 'Editar rota';
+        document.getElementById('saveRotaBtn').textContent = 'Salvar edição';
+        document.getElementById('cancelEditBtn').hidden = false;
+      }
+      var rn = document.getElementById('rotaDraftNote');
+      rn.hidden = false; rn.textContent = 'Rascunho restaurado do que você estava digitando. Confira e salve, ou apague os campos para descartar.';
+    }
+    if(kind === 'abast'){
+      totalEditedManually = !!d._totalEdited;
+      if(d._editingId && state.abastecimentos.some(function(a){ return String(a.id)===String(d._editingId); })){
+        editingAbastId = d._editingId;
+        document.getElementById('abastFormTitle').textContent = 'Editar abastecimento';
+        document.getElementById('saveAbastBtn').textContent = 'Salvar edição';
+        document.getElementById('cancelEditAbastBtn').hidden = false;
+      }
+      var an = document.getElementById('abastDraftNote');
+      an.hidden = false; an.textContent = 'Rascunho restaurado do que você estava digitando. Confira e salve, ou apague os campos para descartar.';
+    }
+    if(kind === 'config') configDraftActive = true;
+  });
+}
+function bindDrafts(){
+  Object.keys(DRAFT_FIELDS).forEach(function(kind){
+    DRAFT_FIELDS[kind].forEach(function(id){
+      var el = document.getElementById(id);
+      if(!el) return;
+      el.addEventListener('input', function(){
+        confirmArmed.rota = ''; confirmArmed.abast = '';
+        saveDraft(kind);
+      });
+      el.addEventListener('change', function(){ saveDraft(kind); });
+    });
+  });
+}
+
+// ====== Validações com aviso antes de salvar ======
+function validateRotaValues(v, lastFinal, isEditing){
+  var errors = [], warnings = [];
+  if(!v.origem) errors.push('Preencha a origem da rota.');
+  if(!v.destino) errors.push('Preencha o destino da rota.');
+  if(!validDateStr(v.data)) errors.push('Confira a data: ela está inválida.');
+  else if(v.data > iso) warnings.push('A data está no futuro (' + fmtDateBR(v.data) + ').');
+  if(v.iniTxt !== '' && isNaN(v.ini)) errors.push('Confira o odômetro inicial: use só números, como 63846.');
+  if(v.fimTxt !== '' && isNaN(v.fim)) errors.push('Confira o odômetro final: use só números, como 63915.');
+  if(v.ini != null && !isNaN(v.ini) && v.ini < 0) errors.push('O odômetro inicial não pode ser negativo.');
+  if(v.fim != null && !isNaN(v.fim) && v.fim < 0) errors.push('O odômetro final não pode ser negativo.');
+  if(!errors.length && v.ini != null && v.fim != null){
+    if(v.fim < v.ini) errors.push('O odômetro final (' + fmtNum(v.fim) + ') está menor que o inicial (' + fmtNum(v.ini) + '). Confira os números.');
+    else if(v.fim === v.ini) warnings.push('Odômetro inicial e final iguais: a rota fica com 0 km.');
+    else if(v.fim - v.ini > 600) warnings.push('Essa rota dá ' + fmtNum(v.fim - v.ini) + ' km, bem acima do comum. Confira se não faltou ou sobrou um dígito.');
+  }
+  if(!errors.length && !isEditing && v.ini != null && lastFinal != null && lastFinal !== '' && Math.abs(v.ini - (+lastFinal)) > 1000)
+    warnings.push('O odômetro inicial (' + fmtNum(v.ini) + ') está muito longe do último final registrado (' + fmtNum(lastFinal) + ').');
+  return { errors: errors, warnings: warnings };
+}
+function validateAbastValues(v, lastOdo){
+  var errors = [], warnings = [];
+  if(!validDateStr(v.data)) errors.push('Confira a data: ela está inválida.');
+  else if(v.data > iso) warnings.push('A data está no futuro (' + fmtDateBR(v.data) + ').');
+  if(isNaN(v.litros) || v.litros <= 0) errors.push('Preencha os litros com um número maior que zero, como 50,081.');
+  if(isNaN(v.valorLitro) || v.valorLitro <= 0) errors.push('Preencha o valor por litro, como 6,89.');
+  if(v.odoTxt !== '' && isNaN(v.odo)) errors.push('Confira o odômetro: use só números.');
+  if(!errors.length){
+    if(v.litros > 150) warnings.push('São ' + fmtNum(v.litros) + ' litros, acima do tanque comum. Confira se o número está certo.');
+    if(v.valorLitro < 2 || v.valorLitro > 15) warnings.push('O preço de ' + fmt(v.valorLitro) + ' por litro está fora do comum. Confira o valor.');
+    var calc = Math.round(v.litros * v.valorLitro * 100) / 100;
+    if(v.totalInformado != null && !isNaN(v.totalInformado) && Math.abs(v.totalInformado - calc) > 0.05)
+      warnings.push('Litros × preço dá ' + fmt(calc) + ', mas o total informado é ' + fmt(v.totalInformado) + '. Salvando de novo, o preço por litro é ajustado para fechar com o total informado.');
+    if(v.odo != null && lastOdo != null && Math.abs(v.odo - lastOdo) > 2000)
+      warnings.push('O odômetro (' + fmtNum(v.odo) + ') está muito longe do último abastecimento (' + fmtNum(lastOdo) + ').');
+  }
+  return { errors: errors, warnings: warnings };
+}
 function lastOdoFinal(){
   var withFinal = state.rotas.filter(function(r){ return r.odometro_final!=null && r.odometro_final!==''; });
   if(!withFinal.length) return '';
-  var sorted = withFinal.slice().sort(function(a,b){
-    var byDate = (b.data||'').localeCompare(a.data||'');
-    if(byDate) return byDate;
-    return String(b.created_at||'').localeCompare(String(a.created_at||''));
-  });
-  return sorted[0].odometro_final;
+  return sortRecords(withFinal)[0].odometro_final;
 }
-async function uploadPhoto(inputId, prefix){
-  var input = document.getElementById(inputId);
-  var file = input && input.files && input.files[0];
-  if(!file) return '';
-  if(!sb || !currentUser) return '';
-  var safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g,'-');
-  var path = currentUser.id + '/' + prefix + '-' + Date.now() + '-' + safeName;
-  var r = await sb.storage.from('fotos').upload(path, file, { upsert:false });
-  if(r.error) throw new Error('Não foi possível enviar a foto: ' + r.error.message);
-  return path;
+function lastFuelOdo(){
+  var withOdo = state.abastecimentos.filter(function(a){ return a.odometro!=null && a.odometro!==''; });
+  if(!withOdo.length) return null;
+  return +sortRecords(withOdo)[0].odometro;
 }
-function calcAbast(){ var l = parseFloat(document.getElementById('aLitros').value)||0, v = parseFloat(document.getElementById('aValorLitro').value)||0; document.getElementById('aTotal').value = fmt(l*v); }
+function savedMessage(oQue){
+  return navigator.onLine
+    ? oQue + ' salvo. Sincronizando com a nuvem…'
+    : oQue + ' salvo neste aparelho, sem internet. Sincroniza sozinho quando o sinal voltar — pode fechar o app.';
+}
 
-async function addRota(){
-  if(!requireLogin()) return;
-  var btn = document.getElementById('saveRotaBtn'), msg = document.getElementById('rotaMsg');
-  var ini = parseFloat(document.getElementById('rOdoIni').value); if(isNaN(ini)) ini = parseFloat(lastOdoFinal()) || null;
-  var fim = parseFloat(document.getElementById('rOdoFim').value); if(isNaN(fim)) fim = null;
-  var rota = { data: document.getElementById('rData').value || iso, origem: document.getElementById('rOrigem').value.trim(), destino: document.getElementById('rDestino').value.trim(), odometro_inicial: ini, odometro_final: fim, motivo: document.getElementById('rMotivo').value.trim(), observacao: document.getElementById('rObs').value.trim(), foto_odometro_url:'' };
-  if(!rota.origem || !rota.destino){ msg.textContent = 'Preencha origem e destino.'; return; }
-  if(ini!=null && fim!=null && fim < ini){ msg.textContent = 'O odômetro final não pode ser menor que o inicial.'; return; }
-  btn.disabled = true; msg.textContent = 'Salvando rota…';
-  try{
-    rota.foto_odometro_url = await uploadPhoto('rFoto','odometro');
-    var payload = Object.assign({}, rota, { user_id: currentUser.id });
-    var r = await sb.from('rotas').insert(payload).select().single();
-    if(r.error) throw r.error;
-    state.rotas.unshift(r.data);
-    msg.textContent = 'Rota salva na nuvem.';
-    document.getElementById('rOrigem').value=''; document.getElementById('rDestino').value=''; document.getElementById('rOdoFim').value=''; document.getElementById('rObs').value=''; document.getElementById('rFoto').value='';
-    document.getElementById('rOdoIni').value = fim!=null ? fim : '';
-    renderAll();
-  }catch(e){ msg.textContent = 'Não foi possível salvar a rota: ' + (e.message || e); }
-  finally{ btn.disabled = false; }
+// ====== Rotas: criar, editar ======
+function resetRotaForm(){
+  editingRotaId = null;
+  document.getElementById('rotaFormTitle').textContent = 'Nova rota';
+  document.getElementById('saveRotaBtn').textContent = 'Salvar rota';
+  document.getElementById('cancelEditBtn').hidden = true;
+  document.getElementById('rotaDraftNote').hidden = true;
+  document.getElementById('rData').value = iso;
+  document.getElementById('rOrigem').value = '';
+  document.getElementById('rDestino').value = '';
+  document.getElementById('rOdoFim').value = '';
+  var last = lastOdoFinal();
+  document.getElementById('rOdoIni').value = last === '' ? '' : last;
 }
-async function addAbast(){
+function editRota(id){
   if(!requireLogin()) return;
-  var btn = document.getElementById('saveAbastBtn'), msg = document.getElementById('abastMsg');
-  var litros = parseFloat(document.getElementById('aLitros').value)||0, vl = parseFloat(document.getElementById('aValorLitro').value)||0;
-  if(litros<=0 || vl<=0){ msg.textContent = 'Preencha litros e valor por litro.'; return; }
-  var ab = { data: document.getElementById('aData').value || iso, litros: litros, valor_litro: vl, posto: document.getElementById('aPosto').value.trim(), odometro: parseFloat(document.getElementById('aOdo').value)||null, foto_cupom_url:'' };
-  btn.disabled = true; msg.textContent = 'Salvando abastecimento…';
-  try{
-    ab.foto_cupom_url = await uploadPhoto('aFoto','cupom');
-    var payload = Object.assign({}, ab, { user_id: currentUser.id });
-    var r = await sb.from('abastecimentos').insert(payload).select().single();
-    if(r.error) throw r.error;
-    state.abastecimentos.unshift(r.data);
-    msg.textContent = 'Abastecimento salvo na nuvem.';
-    document.getElementById('aLitros').value=''; document.getElementById('aValorLitro').value=''; document.getElementById('aTotal').value=''; document.getElementById('aFoto').value='';
-    renderAll();
-  }catch(e){ msg.textContent = 'Não foi possível salvar o abastecimento: ' + (e.message || e); }
-  finally{ btn.disabled = false; }
-}
-async function delItem(tipo, id){
-  if(!requireLogin()) return;
-  try{
-    if(sb && currentUser){
-      var r = await sb.from(tipo).delete().eq('id', id);
-      if(r.error) throw r.error;
-    }
-    if(tipo==='rotas') state.rotas = state.rotas.filter(function(x){ return String(x.id)!==String(id); });
-    else state.abastecimentos = state.abastecimentos.filter(function(x){ return String(x.id)!==String(id); });
-    renderAll();
-  }catch(e){
-    document.getElementById(tipo==='rotas' ? 'rotaMsg' : 'abastMsg').textContent = 'Não foi possível excluir: ' + (e.message || e);
+  var r = state.rotas.filter(function(x){ return String(x.id)===String(id); })[0];
+  if(!r){ setMsg('rotaMsg', 'Rota não encontrada. Feche e abra o app para atualizar a lista.', 'error'); return; }
+  editingRotaId = r.id;
+  document.getElementById('rData').value = r.data || iso;
+  var sel = document.getElementById('rMotivo');
+  if(r.motivo && !Array.prototype.some.call(sel.options, function(o){ return o.value===r.motivo; })){
+    var opt = document.createElement('option'); opt.textContent = r.motivo; sel.appendChild(opt);
   }
+  sel.value = r.motivo || 'Suporte Técnico';
+  document.getElementById('rOrigem').value = r.origem || '';
+  document.getElementById('rDestino').value = r.destino || '';
+  document.getElementById('rOdoIni').value = r.odometro_inicial==null ? '' : r.odometro_inicial;
+  document.getElementById('rOdoFim').value = r.odometro_final==null ? '' : r.odometro_final;
+  document.getElementById('rotaFormTitle').textContent = 'Editar rota';
+  document.getElementById('saveRotaBtn').textContent = 'Salvar edição';
+  document.getElementById('cancelEditBtn').hidden = false;
+  setMsg('rotaMsg', 'Editando a rota ' + (r.origem||'') + ' → ' + (r.destino||'') + '. Altere o que precisar e toque em Salvar edição, ou cancele para não mudar nada.', '');
+  saveDraft('rota');
+  renderAll();
+  document.getElementById('rotaFormTitle').scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('rDestino').focus({preventScroll:true});
 }
-async function saveConfig(){
-  if(!requireLogin()) return;
-  var msg = document.getElementById('configMsg');
-  state.config.motorista = document.getElementById('confMotorista').value.trim();
-  state.config.veiculo = document.getElementById('confVeiculo').value.trim();
-  state.config.adiantamento = parseFloat(document.getElementById('confAdiant').value)||0;
-  state.config.whatsapp = document.getElementById('wDestino').value.trim();
-  try{
-    if(sb && currentUser){
-      var r = await sb.from('configuracoes').upsert({ user_id: currentUser.id, motorista: state.config.motorista, veiculo: state.config.veiculo, adiantamento: state.config.adiantamento, whatsapp_destino: state.config.whatsapp }, { onConflict:'user_id' });
-      if(r.error) throw r.error;
-      msg.textContent = 'Configuração salva na nuvem.';
-    } else {
-      msg.textContent = 'Sessão expirada. Entre novamente para salvar a configuração.';
-      lockApp('Sua sessão expirou. Entre novamente para acessar o app.', 'warn');
-    }
-  }catch(e){ msg.textContent = 'Não foi possível salvar a configuração: ' + (e.message || e); }
+function cancelEditRota(){
+  resetRotaForm();
+  clearDraft('rota');
+  setMsg('rotaMsg', 'Edição cancelada. Nenhuma alteração foi salva.', '');
   renderAll();
 }
+function addRota(){
+  if(!requireLogin()) return;
+  refreshToday();
+  var editing = editingRotaId;
+  var iniTxt = document.getElementById('rOdoIni').value.trim(), fimTxt = document.getElementById('rOdoFim').value.trim();
+  var ini = iniTxt === '' ? null : parseBRNumber(iniTxt);
+  var fim = fimTxt === '' ? null : parseBRNumber(fimTxt);
+  if(!editing && ini==null){ var last = parseBRNumber(lastOdoFinal()); ini = isNaN(last) ? null : last; }
+  var v = {
+    data: document.getElementById('rData').value || iso,
+    origem: document.getElementById('rOrigem').value.trim(),
+    destino: document.getElementById('rDestino').value.trim(),
+    motivo: document.getElementById('rMotivo').value.trim(),
+    ini: ini, fim: fim, iniTxt: iniTxt, fimTxt: fimTxt
+  };
+  var check = validateRotaValues(v, lastOdoFinal(), !!editing);
+  if(check.errors.length){ setMsg('rotaMsg', check.errors[0], 'error'); return; }
+  var signature = JSON.stringify([editing, v.data, v.origem, v.destino, v.motivo, v.ini, v.fim]);
+  if(check.warnings.length && confirmArmed.rota !== signature){
+    confirmArmed.rota = signature;
+    setMsg('rotaMsg', 'Confira antes de salvar: ' + check.warnings.join(' ') + ' Se estiver certo, toque em Salvar de novo.', 'warn');
+    return;
+  }
+  confirmArmed.rota = '';
+  var existing = editing ? state.rotas.filter(function(x){ return String(x.id)===String(editing); })[0] : null;
+  var rec = {
+    id: editing || uuid(),
+    user_id: currentUser.id,
+    data: v.data, origem: v.origem, destino: v.destino, motivo: v.motivo,
+    odometro_inicial: ini, odometro_final: fim,
+    observacao: existing ? (existing.observacao||'') : '',
+    foto_odometro_url: existing ? (existing.foto_odometro_url||'') : '',
+    created_at: existing && existing.created_at ? existing.created_at : nowISO(),
+    updated_at: nowISO(),
+    _pending: true
+  };
+  rec.km = (ini!=null && fim!=null) ? fim - ini : null;
+  if(existing) state.rotas = state.rotas.map(function(x){ return String(x.id)===String(editing) ? rec : x; });
+  else state.rotas.unshift(rec);
+  state.rotas = sortRecords(state.rotas);
+  enqueue({ type:'upsert', table:'rotas', id: rec.id, payload: cleanPayload('rotas', rec) });
+  markPendingFlags(); saveCache(); clearDraft('rota');
+  var wasEditing = !!editing;
+  resetRotaForm();
+  if(!wasEditing && fim!=null) document.getElementById('rOdoIni').value = fim;
+  setMsg('rotaMsg', savedMessage(wasEditing ? 'Edição da rota' : 'Rota'), 'ok');
+  renderAll();
+  processQueue(false);
+}
 
-function monthOf(d){ return (d||'').slice(0,7); }
+// ====== Abastecimentos: criar, editar ======
+function calcAbast(){
+  if(totalEditedManually) return;
+  var l = parseBRNumber(document.getElementById('aLitros').value), v = parseBRNumber(document.getElementById('aValorLitro').value);
+  document.getElementById('aTotal').value = (!isNaN(l) && !isNaN(v) && l>0 && v>0) ? fmtMoneyInput(l*v) : '';
+}
+function markTotalEdited(){ totalEditedManually = true; }
+function resetAbastForm(){
+  editingAbastId = null; totalEditedManually = false;
+  document.getElementById('abastFormTitle').textContent = 'Novo abastecimento';
+  document.getElementById('saveAbastBtn').textContent = 'Salvar abastecimento';
+  document.getElementById('cancelEditAbastBtn').hidden = true;
+  document.getElementById('abastDraftNote').hidden = true;
+  document.getElementById('aData').value = iso;
+  document.getElementById('aLitros').value = '';
+  document.getElementById('aValorLitro').value = '';
+  document.getElementById('aTotal').value = '';
+  document.getElementById('aOdo').value = '';
+}
+function editAbast(id){
+  if(!requireLogin()) return;
+  var a = state.abastecimentos.filter(function(x){ return String(x.id)===String(id); })[0];
+  if(!a){ setMsg('abastMsg', 'Abastecimento não encontrado. Feche e abra o app para atualizar a lista.', 'error'); return; }
+  editingAbastId = a.id; totalEditedManually = false;
+  document.getElementById('aData').value = a.data || iso;
+  document.getElementById('aLitros').value = a.litros==null ? '' : String(a.litros).replace('.',',');
+  document.getElementById('aValorLitro').value = a.valor_litro==null ? '' : String(a.valor_litro).replace('.',',');
+  document.getElementById('aTotal').value = fmtMoneyInput(fuelTotal(a));
+  document.getElementById('aOdo').value = a.odometro==null ? '' : a.odometro;
+  document.getElementById('abastFormTitle').textContent = 'Editar abastecimento';
+  document.getElementById('saveAbastBtn').textContent = 'Salvar edição';
+  document.getElementById('cancelEditAbastBtn').hidden = false;
+  setMsg('abastMsg', 'Editando o abastecimento de ' + fmtDateBR(a.data) + '. Altere o que precisar e toque em Salvar edição, ou cancele para não mudar nada.', '');
+  saveDraft('abast');
+  renderAll();
+  document.getElementById('abastFormTitle').scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('aLitros').focus({preventScroll:true});
+}
+function cancelEditAbast(){
+  resetAbastForm();
+  clearDraft('abast');
+  setMsg('abastMsg', 'Edição cancelada. Nenhuma alteração foi salva.', '');
+  renderAll();
+}
+function addAbast(){
+  if(!requireLogin()) return;
+  refreshToday();
+  var editing = editingAbastId;
+  var odoTxt = document.getElementById('aOdo').value.trim();
+  var totalTxt = document.getElementById('aTotal').value.trim();
+  var v = {
+    data: document.getElementById('aData').value || iso,
+    litros: parseBRNumber(document.getElementById('aLitros').value),
+    valorLitro: parseBRNumber(document.getElementById('aValorLitro').value),
+    odo: odoTxt === '' ? null : parseBRNumber(odoTxt),
+    odoTxt: odoTxt,
+    totalInformado: (totalEditedManually && totalTxt !== '') ? parseBRNumber(totalTxt) : null
+  };
+  var check = validateAbastValues(v, lastFuelOdo());
+  if(check.errors.length){ setMsg('abastMsg', check.errors[0], 'error'); return; }
+  var signature = JSON.stringify([editing, v.data, v.litros, v.valorLitro, v.odo, v.totalInformado]);
+  if(check.warnings.length && confirmArmed.abast !== signature){
+    confirmArmed.abast = signature;
+    setMsg('abastMsg', 'Confira antes de salvar: ' + check.warnings.join(' ') + ' Se estiver certo, toque em Salvar de novo.', 'warn');
+    return;
+  }
+  confirmArmed.abast = '';
+  var valorLitro = v.valorLitro;
+  if(v.totalInformado != null && !isNaN(v.totalInformado) && Math.abs(v.totalInformado - Math.round(v.litros*v.valorLitro*100)/100) > 0.05)
+    valorLitro = Math.round((v.totalInformado / v.litros) * 1000) / 1000;
+  var existing = editing ? state.abastecimentos.filter(function(x){ return String(x.id)===String(editing); })[0] : null;
+  var rec = {
+    id: editing || uuid(),
+    user_id: currentUser.id,
+    data: v.data, litros: v.litros, valor_litro: valorLitro,
+    posto: existing ? (existing.posto||'') : '',
+    odometro: v.odo,
+    foto_cupom_url: existing ? (existing.foto_cupom_url||'') : '',
+    created_at: existing && existing.created_at ? existing.created_at : nowISO(),
+    updated_at: nowISO(),
+    _pending: true
+  };
+  rec.valor_total = Math.round(rec.litros * rec.valor_litro * 100) / 100;
+  if(existing) state.abastecimentos = state.abastecimentos.map(function(x){ return String(x.id)===String(editing) ? rec : x; });
+  else state.abastecimentos.unshift(rec);
+  state.abastecimentos = sortRecords(state.abastecimentos);
+  enqueue({ type:'upsert', table:'abastecimentos', id: rec.id, payload: cleanPayload('abastecimentos', rec) });
+  markPendingFlags(); saveCache(); clearDraft('abast');
+  var wasEditing = !!editing;
+  resetAbastForm();
+  setMsg('abastMsg', savedMessage(wasEditing ? 'Edição do abastecimento' : 'Abastecimento'), 'ok');
+  renderAll();
+  processQueue(false);
+}
+
+// ====== Configuração ======
+function saveConfig(){
+  if(!requireLogin()) return;
+  var motorista = document.getElementById('confMotorista').value.trim();
+  var veiculoTxt = document.getElementById('confVeiculo').value.trim();
+  var adiantTxt = document.getElementById('confAdiant').value.trim();
+  var adiantamento = adiantTxt === '' ? 0 : parseBRNumber(adiantTxt);
+  var whatsapp = document.getElementById('wDestino').value.trim();
+  if(isNaN(adiantamento) || adiantamento < 0){
+    setMsg('configMsg', 'Confira o adiantamento: digite um valor como 1.500,00.', 'error');
+    document.getElementById('confAdiant').focus();
+    return;
+  }
+  state.config = { motorista: motorista, veiculo: veiculoTxt, adiantamento: adiantamento, whatsapp: whatsapp };
+  enqueue({ type:'config', table:'configuracoes', id:'config', payload: cleanPayload('configuracoes', state.config) });
+  saveCache(); clearDraft('config');
+  document.getElementById('confAdiant').value = fmtMoneyInput(adiantamento);
+  setMsg('configMsg', navigator.onLine
+    ? 'Configuração salva. Sincronizando com a nuvem…'
+    : 'Configuração salva neste aparelho, sem internet. Sincroniza sozinha quando o sinal voltar.', 'ok');
+  renderAll();
+  processQueue(false);
+}
+
+// ====== Excluir com desfazer (soft-delete local, depois fila) ======
+function applyTrash(list, recordId){
+  return list.filter(function(x){ return String(x.id) !== String(recordId); });
+}
+function restoreTrashRecord(list, record){
+  if(list.some(function(x){ return String(x.id)===String(record.id); })) return list;
+  return sortRecords(list.concat([record]));
+}
+function requestDelete(tipo, id){
+  if(!requireLogin()) return;
+  var list = tipo === 'rotas' ? state.rotas : state.abastecimentos;
+  var rec = list.filter(function(x){ return String(x.id)===String(id); })[0];
+  if(!rec) return;
+  trash = trash.filter(function(t){ return !(t.table === tipo && String(t.record.id)===String(id)); });
+  trash.push({ table: tipo, record: rec, expiresAt: Date.now() + UNDO_MS });
+  saveTrash();
+  if(tipo === 'rotas'){
+    state.rotas = applyTrash(state.rotas, id);
+    if(editingRotaId && String(editingRotaId)===String(id)){ resetRotaForm(); clearDraft('rota'); }
+  } else {
+    state.abastecimentos = applyTrash(state.abastecimentos, id);
+    if(editingAbastId && String(editingAbastId)===String(id)){ resetAbastForm(); clearDraft('abast'); }
+  }
+  saveCache();
+  showToast((tipo === 'rotas' ? 'Rota excluída.' : 'Abastecimento excluído.') + ' Toque em Desfazer se foi engano.');
+  scheduleTrashFinalize();
+  renderAll();
+}
+function undoDelete(){
+  var entry = trash[trash.length - 1];
+  if(!entry){ hideToast(); return; }
+  trash = trash.slice(0, -1);
+  saveTrash();
+  if(entry.table === 'rotas') state.rotas = restoreTrashRecord(state.rotas, entry.record);
+  else state.abastecimentos = restoreTrashRecord(state.abastecimentos, entry.record);
+  saveCache();
+  hideToast();
+  setMsg(entry.table === 'rotas' ? 'rotaMsg' : 'abastMsg', 'Exclusão desfeita. O lançamento voltou para a lista.', 'ok');
+  renderAll();
+}
+var trashTimer = null;
+function scheduleTrashFinalize(){
+  clearTimeout(trashTimer);
+  if(!trash.length) return;
+  var next = Math.min.apply(null, trash.map(function(t){ return t.expiresAt; }));
+  var wait = Math.max(0, next - Date.now());
+  trashTimer = setTimeout(finalizeTrash, wait + 50);
+}
+function finalizeTrash(){
+  var now = Date.now();
+  var expired = trash.filter(function(t){ return t.expiresAt <= now; });
+  if(!expired.length){ scheduleTrashFinalize(); return; }
+  trash = trash.filter(function(t){ return t.expiresAt > now; });
+  saveTrash();
+  expired.forEach(function(t){
+    enqueue({ type:'delete', table: t.table, id: t.record.id });
+  });
+  hideToast();
+  saveCache();
+  renderAll();
+  processQueue(false);
+  scheduleTrashFinalize();
+}
+function showToast(text){
+  var toast = document.getElementById('toast');
+  document.getElementById('toastText').textContent = text;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, UNDO_MS);
+}
+function hideToast(){
+  var toast = document.getElementById('toast');
+  if(toast) toast.hidden = true;
+  clearTimeout(toastTimer);
+}
+</script>
+<script>
+// ====== Navegação e listas com busca/filtros ======
+function showSec(name, btn){
+  if(!requireLogin()) return;
+  document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.dataset.sec===name); });
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  if(btn){ btn.classList.add('active'); btn.setAttribute('aria-selected','true'); }
+  if(name==='whatsapp') refreshWhats();
+  if(name==='fechamento') renderFechamento();
+  if(name==='mais') renderDiag();
+  document.getElementById('app').scrollIntoView({behavior:'smooth'});
+}
+function normText(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+function filterRotasList(list, f){
+  return list.filter(function(r){
+    if(f.texto && normText((r.origem||'') + ' ' + (r.destino||'') + ' ' + (r.motivo||'')).indexOf(normText(f.texto)) === -1) return false;
+    if(f.motivo && r.motivo !== f.motivo) return false;
+    if(f.de && String(r.data||'') < f.de) return false;
+    if(f.ate && String(r.data||'') > f.ate) return false;
+    return true;
+  });
+}
+function filterAbastList(list, f){
+  return list.filter(function(a){
+    if(f.texto){
+      var hay = normText(fmtDateBR(a.data) + ' ' + a.litros + ' ' + a.valor_litro + ' ' + fuelTotal(a).toFixed(2) + ' ' + fmt(fuelTotal(a)) + ' ' + (a.odometro||''));
+      if(hay.indexOf(normText(f.texto).replace(',','.')) === -1 && hay.indexOf(normText(f.texto)) === -1) return false;
+    }
+    if(f.mes && monthOf(a.data) !== f.mes) return false;
+    if(f.de && String(a.data||'') < f.de) return false;
+    if(f.ate && String(a.data||'') > f.ate) return false;
+    return true;
+  });
+}
+function rotaFilters(){
+  return { texto: document.getElementById('fRotaTexto').value.trim(), motivo: document.getElementById('fRotaMotivo').value,
+    de: document.getElementById('fRotaDe').value, ate: document.getElementById('fRotaAte').value };
+}
+function abastFilters(){
+  return { texto: document.getElementById('fAbastTexto').value.trim(), mes: document.getElementById('fAbastMes').value,
+    de: document.getElementById('fAbastDe').value, ate: document.getElementById('fAbastAte').value };
+}
+function clearRotaFilters(){
+  ['fRotaTexto','fRotaMotivo','fRotaDe','fRotaAte'].forEach(function(id){ document.getElementById(id).value=''; });
+  renderAll();
+}
+function clearAbastFilters(){
+  ['fAbastTexto','fAbastMes','fAbastDe','fAbastAte'].forEach(function(id){ document.getElementById(id).value=''; });
+  renderAll();
+}
+function historyLine(rec){
+  var parts = [];
+  if(rec.created_at) parts.push('Criado em ' + fmtDateTimeBR(rec.created_at));
+  if(rec.updated_at && rec.created_at && Math.abs(new Date(rec.updated_at) - new Date(rec.created_at)) > 60000)
+    parts.push('editado em ' + fmtDateTimeBR(rec.updated_at));
+  return parts.length ? '<p class="meta">' + esc(parts.join(' • ')) + '</p>' : '';
+}
+function backupReminderNeeded(){
+  if(!currentUser) return false;
+  if(!state.rotas.length && !state.abastecimentos.length) return false;
+  var last = lsGet(uidKey('cr2_last_backup'), null);
+  if(!last) return true;
+  return (Date.now() - new Date(last).getTime()) > 7 * 24 * 60 * 60 * 1000;
+}
 function renderAll(){
+  refreshToday();
   var mes = iso.slice(0,7);
-  var rotasMes = state.rotas.filter(function(r){ return monthOf(r.data)===mes; });
-  var abMes = state.abastecimentos.filter(function(a){ return monthOf(a.data)===mes; });
-  var km = rotasMes.reduce(function(s,r){ return s + routeKm(r); },0);
-  var gasto = abMes.reduce(function(s,a){ return s + fuelTotal(a); },0);
-  var litros = abMes.reduce(function(s,a){ return s + (+a.litros||0); },0);
-  var adiant = +state.config.adiantamento||0, saldo = adiant - gasto;
-  document.getElementById('kKm').textContent = km.toLocaleString('pt-BR') + ' km';
-  document.getElementById('kRotas').textContent = rotasMes.length + ' rotas neste mês';
-  document.getElementById('kGasto').textContent = fmt(gasto);
-  document.getElementById('kLitros').textContent = litros.toLocaleString('pt-BR') + ' L no mês';
-  document.getElementById('kSaldo').textContent = fmt(saldo);
-  document.getElementById('kSaldo').style.color = saldo < 0 ? 'var(--danger)' : 'var(--ok)';
-  document.getElementById('kConsumo').textContent = (litros>0 && km>0) ? (km/litros).toFixed(1).replace('.',',') + ' km/L' : '—';
-  document.getElementById('kCustoKm').textContent = km>0 ? fmt(gasto/km) + ' por km' : 'Lance rotas e abastecimentos';
+  var st = computeStats(state.rotas, state.abastecimentos, state.config.adiantamento, mes);
+  document.getElementById('kKm').textContent = fmtNum(st.km) + ' km';
+  document.getElementById('kRotas').textContent = st.rotasMes.length + (st.rotasMes.length===1?' rota neste mês':' rotas neste mês');
+  document.getElementById('kGasto').textContent = fmt(st.gasto);
+  document.getElementById('kLitros').textContent = fmtNum(st.litros) + ' L no mês';
+  document.getElementById('kSaldo').textContent = fmt(st.saldo);
+  document.getElementById('kSaldo').style.color = st.saldo < 0 ? 'var(--danger)' : 'var(--ok)';
+  document.getElementById('kConsumo').textContent = st.consumo ? st.consumo.toFixed(1).replace('.',',') + ' km/L' : '—';
+  document.getElementById('kCustoKm').textContent = st.custoKm ? fmt(st.custoKm) + ' por km' : 'Lance rotas e abastecimentos';
   var alerts = [];
-  if(saldo < 0) alerts.push('<div class="alert warn"><strong>Gasto acima do adiantamento:</strong> saldo de ' + fmt(saldo) + ' neste mês.</div>');
-  if(litros>0 && km>0 && (km/litros) < 8) alerts.push('<div class="alert warn"><strong>Consumo baixo:</strong> ' + (km/litros).toFixed(1).replace('.',',') + ' km/L neste mês. Vale conferir o veículo.</div>');
+  if(currentUser && !navigator.onLine)
+    alerts.push('<div class="alert warn"><strong>Sem internet.</strong> Pode lançar normalmente: tudo fica guardado neste aparelho e sincroniza sozinho quando o sinal voltar.</div>');
+  if(currentUser && queue.length && navigator.onLine)
+    alerts.push('<div class="alert info"><strong>' + queue.length + (queue.length===1?' lançamento aguardando':' lançamentos aguardando') + ' sincronização.</strong> ' + esc(lastSyncError || 'A sincronização tenta de novo sozinha.') + '<div class="row"><button type="button" class="small secondary" onclick="syncNow(true)">Tentar sincronizar agora</button></div></div>');
+  if(backupReminderNeeded())
+    alerts.push('<div class="alert warn"><strong>Hora do backup.</strong> Exporte um arquivo com seus dados para ter uma cópia fora do celular, além da nuvem e da cópia automática deste aparelho.<div class="row"><button type="button" class="small secondary" onclick="exportJSON()">Exportar backup agora</button></div></div>');
+  if(st.saldo < 0) alerts.push('<div class="alert warn"><strong>Gasto acima do adiantamento:</strong> saldo de ' + fmt(st.saldo) + ' neste mês.</div>');
+  if(st.consumo && st.consumo < 8) alerts.push('<div class="alert warn"><strong>Consumo baixo:</strong> ' + st.consumo.toFixed(1).replace('.',',') + ' km/L neste mês. Vale conferir o veículo.</div>');
   if(currentUser && alerts.length===0) alerts.push('<div class="alert ok">Tudo certo neste mês — nenhum alerta de saldo ou consumo.</div>');
   document.getElementById('alerts').innerHTML = alerts.join('');
-  if(!document.getElementById('rOdoIni').value) document.getElementById('rOdoIni').placeholder = lastOdoFinal() ? 'Último final: ' + lastOdoFinal() : 'Preenche sozinho com o último final';
-  document.getElementById('listaRotas').innerHTML = state.rotas.length ? state.rotas.map(function(r){ var kmv = routeKm(r); return '<div class="item"><div class="item-top"><b>' + esc(r.origem) + ' → ' + esc(r.destino) + '</b>' + (kmv? '<span class="km-chip">' + esc(kmv.toLocaleString('pt-BR')) + ' km</span>' : '') + '</div><p>' + esc(r.data) + (r.motivo?' • '+esc(r.motivo):'') + ' • Odômetro ' + esc(r.odometro_inicial==null?'—':r.odometro_inicial) + ' → ' + esc(r.odometro_final==null?'—':r.odometro_final) + (r.observacao?' • '+esc(r.observacao):'') + (r.foto_odometro_url?' • Foto anexada':'') + '</p><button type="button" class="small danger" onclick="delItem(\'rotas\',\'' + esc(r.id) + '\')">Excluir</button></div>'; }).join('') : '<p class="empty">Nenhuma rota ainda.<br>Salve a primeira rota no formulário acima.</p>';
-  document.getElementById('listaAbast').innerHTML = state.abastecimentos.length ? state.abastecimentos.map(function(a){ return '<div class="item"><div class="item-top"><b>' + (a.posto ? esc(a.posto) : 'Abastecimento') + '</b><span class="money-chip">' + fmt(fuelTotal(a)) + '</span></div><p>' + esc(a.data) + ' • ' + esc(a.litros) + ' L × ' + fmt(a.valor_litro) + '/L' + (a.odometro?' • Odômetro '+esc(a.odometro):'') + (a.foto_cupom_url?' • Foto anexada':'') + '</p><button type="button" class="small danger" onclick="delItem(\'abastecimentos\',\'' + esc(a.id) + '\')">Excluir</button></div>'; }).join('') : '<p class="empty">Nenhum abastecimento ainda.<br>Registre o primeiro no formulário acima.</p>';
-  renderFechamento(); refreshWhats();
+  var lastBackup = currentUser ? lsGet(uidKey('cr2_last_backup'), null) : null;
+  document.getElementById('backupInfo').textContent = 'Cópia automática neste aparelho: ativa. ' +
+    (lastBackup ? 'Último backup exportado em ' + fmtDateTimeBR(lastBackup) + '.' : 'Você ainda não exportou um backup em arquivo.') +
+    ' Exporte de vez em quando para ter uma cópia fora do celular.';
+  var contaInfo = document.getElementById('maisContaInfo');
+  if(contaInfo) contaInfo.textContent = currentUser
+    ? ('Conta: ' + currentUser.email + ' • ' + state.rotas.length + ' rota(s), ' + state.abastecimentos.length + ' abastecimento(s)' +
+       (queue.length ? ' • ' + queue.length + ' pendente(s) de sincronização' : ' • tudo sincronizado'))
+    : '';
+  if(!document.getElementById('rOdoIni').value)
+    document.getElementById('rOdoIni').placeholder = lastOdoFinal() ? 'Último final: ' + lastOdoFinal() : 'Preenche sozinho com o último final';
+
+  var rf = rotaFilters();
+  var rotasVisiveis = filterRotasList(state.rotas, rf);
+  var rotaFiltrando = rf.texto || rf.motivo || rf.de || rf.ate;
+  document.getElementById('rotaFilterInfo').textContent = state.rotas.length
+    ? ('Mostrando ' + rotasVisiveis.length + ' de ' + state.rotas.length + ' rota(s)' +
+       (rotaFiltrando ? ' • ' + fmtNum(rotasVisiveis.reduce(function(s,r){ return s+routeKm(r); },0)) + ' km no filtro' : ''))
+    : '';
+  document.getElementById('listaRotas').innerHTML = rotasVisiveis.length ? rotasVisiveis.map(function(r){
+    var kmv = routeKm(r);
+    return '<div class="item"><div class="item-top"><b>' + esc(r.origem) + ' → ' + esc(r.destino) + '</b>' +
+      (kmv ? '<span class="km-chip">' + esc(fmtNum(kmv)) + ' km</span>' : '') + '</div>' +
+      '<p>' + esc(fmtDateBR(r.data)) + (r.motivo ? ' • ' + esc(r.motivo) : '') +
+      ' • Odômetro ' + esc(r.odometro_inicial==null?'—':fmtNum(r.odometro_inicial)) + ' → ' + esc(r.odometro_final==null?'—':fmtNum(r.odometro_final)) +
+      (r._pending ? ' <span class="pending-chip">aguardando sincronização</span>' : '') + '</p>' +
+      historyLine(r) +
+      '<div class="row"><button type="button" class="small secondary" onclick="editRota(\'' + esc(r.id) + '\')" aria-label="Editar rota ' + esc(r.origem) + ' para ' + esc(r.destino) + '">Editar</button>' +
+      '<button type="button" class="small danger" onclick="requestDelete(\'rotas\',\'' + esc(r.id) + '\')" aria-label="Excluir rota ' + esc(r.origem) + ' para ' + esc(r.destino) + '">Excluir</button></div></div>';
+  }).join('') : (state.rotas.length
+    ? '<p class="empty">Nenhuma rota bate com esse filtro.<br>Limpe os filtros para ver todas.</p>'
+    : '<p class="empty">Nenhuma rota ainda.<br>Salve a primeira rota no formulário acima.</p>');
+
+  var af = abastFilters();
+  var abastVisiveis = filterAbastList(state.abastecimentos, af);
+  var abastFiltrando = af.texto || af.mes || af.de || af.ate;
+  document.getElementById('abastFilterInfo').textContent = state.abastecimentos.length
+    ? ('Mostrando ' + abastVisiveis.length + ' de ' + state.abastecimentos.length + ' abastecimento(s)' +
+       (abastFiltrando ? ' • ' + fmt(abastVisiveis.reduce(function(s,a){ return s+fuelTotal(a); },0)) + ' no filtro' : ''))
+    : '';
+  document.getElementById('listaAbast').innerHTML = abastVisiveis.length ? abastVisiveis.map(function(a){
+    return '<div class="item"><div class="item-top"><b>Abastecimento</b><span class="money-chip">' + fmt(fuelTotal(a)) + '</span></div>' +
+      '<p>' + esc(fmtDateBR(a.data)) + ' • ' + esc(fmtNum(a.litros)) + ' L × ' + fmt(a.valor_litro) + '/L' +
+      (a.odometro ? ' • Odômetro ' + esc(fmtNum(a.odometro)) : '') +
+      (a._pending ? ' <span class="pending-chip">aguardando sincronização</span>' : '') + '</p>' +
+      historyLine(a) +
+      '<div class="row"><button type="button" class="small secondary" onclick="editAbast(\'' + esc(a.id) + '\')" aria-label="Editar abastecimento de ' + esc(fmtDateBR(a.data)) + '">Editar</button>' +
+      '<button type="button" class="small danger" onclick="requestDelete(\'abastecimentos\',\'' + esc(a.id) + '\')" aria-label="Excluir abastecimento de ' + esc(fmtDateBR(a.data)) + '">Excluir</button></div></div>';
+  }).join('') : (state.abastecimentos.length
+    ? '<p class="empty">Nenhum abastecimento bate com esse filtro.<br>Limpe os filtros para ver todos.</p>'
+    : '<p class="empty">Nenhum abastecimento ainda.<br>Registre o primeiro no formulário acima.</p>');
+  renderFechamento();
+  refreshWhats();
 }
 function renderFechamento(){
   var mes = document.getElementById('fMes').value || iso.slice(0,7);
-  var rotas = state.rotas.filter(function(r){ return monthOf(r.data)===mes; });
-  var abs = state.abastecimentos.filter(function(a){ return monthOf(a.data)===mes; });
+  var st = computeStats(state.rotas, state.abastecimentos, state.config.adiantamento, mes);
   var by = {};
-  rotas.forEach(function(r){ var m = r.motivo || 'Sem motivo'; by[m] = by[m] || {km:0, n:0}; by[m].km += routeKm(r); by[m].n++; });
-  var gasto = abs.reduce(function(s,a){ return s + fuelTotal(a); },0);
-  var litros = abs.reduce(function(s,a){ return s + (+a.litros||0); },0);
-  var kmT = rotas.reduce(function(s,r){ return s + routeKm(r); },0);
+  st.rotasMes.forEach(function(r){ var m = r.motivo || 'Sem motivo'; by[m] = by[m] || {km:0, n:0}; by[m].km += routeKm(r); by[m].n++; });
   var ordemMotivos = ['Suporte Técnico','Manutenção','Entrega','Vistoria','Outro'];
-  var rows = Object.keys(by).sort(function(a,b){ var ia = ordemMotivos.indexOf(a), ib = ordemMotivos.indexOf(b); return (ia===-1?ordemMotivos.length:ia) - (ib===-1?ordemMotivos.length:ib); }).map(function(k){ return '<tr><td>' + esc(k) + '</td><td>' + by[k].n + '</td><td>' + by[k].km.toLocaleString('pt-BR') + ' km</td></tr>'; }).join('');
-  document.getElementById('fechamentoOut').innerHTML = (rows ? '<table><tr><th>Motivo</th><th>Rotas</th><th>KM</th></tr>' + rows + '</table>' : '<p>Sem rotas neste mês.</p>') + '<p><strong>Total do mês:</strong> ' + kmT.toLocaleString('pt-BR') + ' km • ' + litros.toLocaleString('pt-BR') + ' L • ' + fmt(gasto) + ' • Saldo ' + fmt((+state.config.adiantamento||0)-gasto) + '</p>';
+  var rows = Object.keys(by).sort(function(a,b){
+    var ia = ordemMotivos.indexOf(a), ib = ordemMotivos.indexOf(b);
+    return (ia===-1?ordemMotivos.length:ia) - (ib===-1?ordemMotivos.length:ib);
+  }).map(function(k){ return '<tr><td>' + esc(k) + '</td><td>' + by[k].n + '</td><td>' + fmtNum(by[k].km) + ' km</td></tr>'; }).join('');
+  document.getElementById('fechamentoOut').innerHTML =
+    (rows ? '<table><thead><tr><th scope="col">Motivo</th><th scope="col">Rotas</th><th scope="col">KM</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p>Sem rotas neste mês.</p>') +
+    '<p><strong>Total do mês:</strong> ' + fmtNum(st.km) + ' km • ' + fmtNum(st.litros) + ' L • ' + fmt(st.gasto) +
+    ' • Saldo ' + fmt(st.saldo) + (st.consumo ? ' • Consumo ' + st.consumo.toFixed(1).replace('.',',') + ' km/L' : '') + '</p>';
 }
 function refreshWhats(){
   var d = document.getElementById('wData').value || iso;
   var doDia = state.rotas.filter(function(r){ return r.data===d; });
   var km = doDia.reduce(function(s,r){ return s + routeKm(r); },0);
   var linhas = doDia.map(function(r){ return '• ' + r.origem + ' → ' + r.destino + (r.motivo?' ('+r.motivo+')':''); }).join('\n') || '• Sem rotas nesta data';
-  document.getElementById('wTexto').value = 'Controle de Rotas — ' + d.split('-').reverse().join('/') + '\n' + linhas + '\nTotal: ' + km.toLocaleString('pt-BR') + ' km em ' + doDia.length + ' rota(s).';
+  document.getElementById('wTexto').value = 'Controle de Rotas — ' + fmtDateBR(d) + '\n' + linhas + '\nTotal: ' + fmtNum(km) + ' km em ' + doDia.length + ' rota(s).';
 }
-function openWhats(){ if(!requireLogin()) return; refreshWhats(); var dest = document.getElementById('wDestino').value.replace(/\D/g,''); var url = 'https://wa.me/' + (dest?dest:'') + '?text=' + encodeURIComponent(document.getElementById('wTexto').value); window.open(url, '_blank'); }
+function openWhats(){
+  if(!requireLogin()) return;
+  refreshWhats();
+  var dest = document.getElementById('wDestino').value.replace(/\D/g,'');
+  var url = 'https://wa.me/' + (dest?dest:'') + '?text=' + encodeURIComponent(document.getElementById('wTexto').value);
+  window.open(url, '_blank');
+}
 async function copyText(text, msgId, okText){
-  var msg = msgId ? document.getElementById(msgId) : null;
   try{
     if(navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
     else {
       var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
       document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
     }
-    if(msg) msg.textContent = okText;
+    if(msgId) setMsg(msgId, okText, 'ok');
     return true;
   }catch(e){
-    if(msg) msg.textContent = 'Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.';
+    if(msgId) setMsg(msgId, 'Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.', 'error');
     return false;
   }
 }
-function copyWhats(){ if(!requireLogin()) return; refreshWhats(); copyText(document.getElementById('wTexto').value, null, ''); }
+function copyWhats(){ if(!requireLogin()) return; refreshWhats(); copyText(document.getElementById('wTexto').value, 'whatsMsg', 'Mensagem copiada. Cole no WhatsApp onde quiser.'); }
 function download(name, content, type){
   var blob = new Blob([content], {type:type});
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
 }
-function exportJSON(){ if(!requireLogin()) return; download('controle-rotas-backup.json', JSON.stringify({rotas:state.rotas, abastecimentos:state.abastecimentos, config:state.config}, null, 2), 'application/json;charset=utf-8'); }
+
+// ====== Backup, exportação e importação sem duplicar ======
+function stripLocal(rec){
+  var copy = {};
+  Object.keys(rec).forEach(function(k){ if(k.charAt(0) !== '_') copy[k] = rec[k]; });
+  return copy;
+}
+function exportJSON(){
+  if(!requireLogin()) return;
+  var backup = {
+    app: 'Controle de Rotas e abastecimento', versao: APP_VERSION, exportadoEm: nowISO(),
+    rotas: state.rotas.map(stripLocal), abastecimentos: state.abastecimentos.map(stripLocal), config: state.config
+  };
+  download('controle-rotas-backup-' + iso + '.json', JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
+  lsSet(uidKey('cr2_last_backup'), nowISO());
+  setMsg('importMsg', 'Backup exportado com ' + state.rotas.length + ' rota(s) e ' + state.abastecimentos.length + ' abastecimento(s). Guarde o arquivo em lugar seguro.', 'ok');
+  renderAll();
+}
 function csvCell(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }
 function exportCSV(){
   if(!requireLogin()) return;
-  var rows = [['tipo','data','origem','destino','km','litros','valor_total','motivo']];
-  state.rotas.forEach(function(r){ rows.push(['rota', r.data, r.origem, r.destino, routeKm(r), '', '', r.motivo||'']); });
-  state.abastecimentos.forEach(function(a){ rows.push(['abastecimento', a.data, a.posto||'', '', '', a.litros, fuelTotal(a).toFixed(2), '']); });
-  download('controle-rotas.csv', '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n'), 'text/csv;charset=utf-8');
+  var rows = [['tipo','data','origem','destino','motivo','odometro_inicial','odometro_final','km','litros','valor_por_litro','valor_total','odometro_abastecimento','criado_em','editado_em']];
+  sortRecords(state.rotas).slice().reverse().forEach(function(r){
+    rows.push(['rota', r.data, r.origem, r.destino, r.motivo||'', r.odometro_inicial==null?'':r.odometro_inicial,
+      r.odometro_final==null?'':r.odometro_final, routeKm(r), '', '', '', '', r.created_at||'', r.updated_at||'']);
+  });
+  sortRecords(state.abastecimentos).slice().reverse().forEach(function(a){
+    rows.push(['abastecimento', a.data, '', '', '', '', '', '', a.litros, a.valor_litro,
+      fuelTotal(a).toFixed(2), a.odometro==null?'':a.odometro, a.created_at||'', a.updated_at||'']);
+  });
+  download('controle-rotas-' + iso + '.csv', '\ufeff' + rows.map(function(r){ return r.map(csvCell).join(';'); }).join('\r\n'), 'text/csv;charset=utf-8');
+  lsSet(uidKey('cr2_last_backup'), nowISO());
+  renderAll();
 }
-function rotaKey(r){ return [r.data||'', r.origem||'', r.destino||'', r.odometro_inicial==null?'':r.odometro_inicial, r.odometro_final==null?'':r.odometro_final].join('|'); }
-function abastKey(a){ return [a.data||'', a.litros||'', a.valor_litro||'', a.posto||'', a.odometro==null?'':a.odometro].join('|'); }
+function rotaKey(r){ return [r.data||'', normText(r.origem), normText(r.destino), r.odometro_inicial==null?'':r.odometro_inicial, r.odometro_final==null?'':r.odometro_final].join('|'); }
+function abastKey(a){ return [a.data||'', a.litros||'', a.valor_litro||'', a.odometro==null?'':a.odometro].join('|'); }
+function mergeImported(j){
+  var addedRotas = 0, addedAbast = 0, skipped = 0;
+  var rotaIds = {}, rotaKeys = {}, abastIds = {}, abastKeys = {};
+  state.rotas.forEach(function(r){ rotaIds[r.id] = 1; rotaKeys[rotaKey(r)] = 1; });
+  state.abastecimentos.forEach(function(a){ abastIds[a.id] = 1; abastKeys[abastKey(a)] = 1; });
+  (Array.isArray(j.rotas) ? j.rotas : []).forEach(function(r){
+    if(!r || !r.origem || !r.destino || !validDateStr(r.data || iso)){ skipped++; return; }
+    var id = isUuid(r.id) ? r.id : uuid();
+    if(rotaIds[id] || rotaKeys[rotaKey(r)]){ skipped++; return; }
+    var rec = { id: id, user_id: currentUser.id, data: r.data || iso, origem: String(r.origem), destino: String(r.destino),
+      motivo: r.motivo || '', odometro_inicial: r.odometro_inicial==null?null:+r.odometro_inicial,
+      odometro_final: r.odometro_final==null?null:+r.odometro_final,
+      observacao: r.observacao || '', foto_odometro_url: r.foto_odometro_url || '',
+      created_at: r.created_at || nowISO(), updated_at: r.updated_at || nowISO(), _pending: true };
+    rec.km = (rec.odometro_inicial!=null && rec.odometro_final!=null) ? rec.odometro_final - rec.odometro_inicial : null;
+    state.rotas.push(rec); rotaIds[id] = 1; rotaKeys[rotaKey(rec)] = 1; addedRotas++;
+    enqueue({ type:'upsert', table:'rotas', id: id, payload: cleanPayload('rotas', rec) });
+  });
+  (Array.isArray(j.abastecimentos) ? j.abastecimentos : []).forEach(function(a){
+    if(!a || !(+a.litros > 0) || !(+a.valor_litro > 0) || !validDateStr(a.data || iso)){ skipped++; return; }
+    var id = isUuid(a.id) ? a.id : uuid();
+    if(abastIds[id] || abastKeys[abastKey(a)]){ skipped++; return; }
+    var rec = { id: id, user_id: currentUser.id, data: a.data || iso, litros: +a.litros, valor_litro: +a.valor_litro,
+      posto: a.posto || '', odometro: a.odometro==null?null:+a.odometro, foto_cupom_url: a.foto_cupom_url || '',
+      created_at: a.created_at || nowISO(), updated_at: a.updated_at || nowISO(), _pending: true };
+    rec.valor_total = Math.round(rec.litros * rec.valor_litro * 100) / 100;
+    state.abastecimentos.push(rec); abastIds[id] = 1; abastKeys[abastKey(rec)] = 1; addedAbast++;
+    enqueue({ type:'upsert', table:'abastecimentos', id: id, payload: cleanPayload('abastecimentos', rec) });
+  });
+  state.rotas = sortRecords(state.rotas);
+  state.abastecimentos = sortRecords(state.abastecimentos);
+  return { addedRotas: addedRotas, addedAbast: addedAbast, skipped: skipped };
+}
 async function importJSON(ev){
   var f = ev.target.files[0]; if(!f) return;
   if(!requireLogin()){ ev.target.value = ''; return; }
-  var msg = document.getElementById('importMsg');
   try{
     var j = JSON.parse(await f.text());
-    var seenRotas = {}, seenAbast = {};
-    state.rotas.forEach(function(r){ seenRotas[rotaKey(r)] = 1; });
-    state.abastecimentos.forEach(function(a){ seenAbast[abastKey(a)] = 1; });
-    var newRotas = (j.rotas||[]).filter(function(r){ var k = rotaKey(r); if(seenRotas[k]) return false; seenRotas[k]=1; return r.origem && r.destino; });
-    var newAbast = (j.abastecimentos||[]).filter(function(a){ var k = abastKey(a); if(seenAbast[k]) return false; seenAbast[k]=1; return +a.litros>0 && +a.valor_litro>0; });
-    if(sb && currentUser){
-      msg.textContent = 'Importando para a nuvem…';
-      if(newRotas.length){
-        var rotaPayload = newRotas.map(function(r){ return { user_id:currentUser.id, data:r.data||iso, origem:r.origem, destino:r.destino, odometro_inicial:r.odometro_inicial==null?null:+r.odometro_inicial, odometro_final:r.odometro_final==null?null:+r.odometro_final, motivo:r.motivo||'', observacao:r.observacao||'', foto_odometro_url:r.foto_odometro_url||'' }; });
-        var rr = await sb.from('rotas').insert(rotaPayload).select();
-        if(rr.error) throw rr.error;
-        state.rotas = (rr.data||[]).concat(state.rotas);
-      }
-      if(newAbast.length){
-        var abPayload = newAbast.map(function(a){ return { user_id:currentUser.id, data:a.data||iso, litros:+a.litros, valor_litro:+a.valor_litro, posto:a.posto||'', odometro:a.odometro==null?null:+a.odometro, foto_cupom_url:a.foto_cupom_url||'' }; });
-        var ra = await sb.from('abastecimentos').insert(abPayload).select();
-        if(ra.error) throw ra.error;
-        state.abastecimentos = (ra.data||[]).concat(state.abastecimentos);
-      }
-      if(j.config){
-        state.config = Object.assign({}, state.config, j.config);
-        var rc = await sb.from('configuracoes').upsert({ user_id:currentUser.id, motorista:state.config.motorista||'', veiculo:state.config.veiculo||'', adiantamento:+state.config.adiantamento||0, whatsapp_destino:state.config.whatsapp||'' }, { onConflict:'user_id' });
-        if(rc.error) throw rc.error;
-        document.getElementById('confMotorista').value = state.config.motorista||'';
-        document.getElementById('confVeiculo').value = state.config.veiculo||'';
-        document.getElementById('confAdiant').value = state.config.adiantamento||0;
-        document.getElementById('wDestino').value = state.config.whatsapp||'';
-      }
-      msg.textContent = 'Importação concluída na nuvem: ' + newRotas.length + ' rota(s) e ' + newAbast.length + ' abastecimento(s) novos, sem duplicar os iguais.';
-    } else {
-      msg.textContent = 'Sessão expirada. Entre novamente e importe o arquivo de novo.';
-      lockApp('Sua sessão expirou. Entre novamente para acessar o app.', 'warn');
+    if(!j || (!Array.isArray(j.rotas) && !Array.isArray(j.abastecimentos)))
+      throw new Error('formato');
+    var result = mergeImported(j);
+    if(j.config && (j.config.motorista || j.config.veiculo || j.config.adiantamento)){
+      state.config = Object.assign({}, state.config, j.config);
+      applyConfigToForm(true);
+      enqueue({ type:'config', table:'configuracoes', id:'config', payload: cleanPayload('configuracoes', state.config) });
     }
+    markPendingFlags(); saveCache();
+    setMsg('importMsg', 'Importação concluída: ' + result.addedRotas + ' rota(s) e ' + result.addedAbast +
+      ' abastecimento(s) novos' + (result.skipped ? ', ' + result.skipped + ' repetido(s) ou inválido(s) ignorado(s), sem duplicar' : '') +
+      (navigator.onLine ? '. Sincronizando com a nuvem…' : '. Guardado neste aparelho; sincroniza quando o sinal voltar.'), 'ok');
     renderAll();
+    processQueue(false);
   }catch(e){
-    msg.textContent = 'Não foi possível importar: ' + (e.message || 'arquivo inválido') + '. Confira o arquivo e tente novamente.';
-  } finally {
-    ev.target.value = '';
+    logError('importar backup', e);
+    setMsg('importMsg', 'Não foi possível importar: o arquivo não parece um backup deste app. Confira o arquivo e tente novamente. Nada foi alterado.', 'error');
+  } finally { ev.target.value = ''; }
+}
+function restoreLocalSnapshot(){
+  if(!requireLogin()) return;
+  var snap = lsGet(uidKey('cr2_snapshot'), null);
+  if(!snap){ setMsg('maisMsg', 'Ainda não há cópia automática neste aparelho. Ela é criada na primeira sincronização com a nuvem.', 'warn'); return; }
+  var result = mergeImported(snap);
+  markPendingFlags(); saveCache();
+  setMsg('maisMsg', 'Cópia automática de ' + fmtDateTimeBR(snap.savedAt) + ' conferida: ' + result.addedRotas +
+    ' rota(s) e ' + result.addedAbast + ' abastecimento(s) recuperados' +
+    (result.skipped ? '; o restante já estava no app, sem duplicar' : '') + '.', 'ok');
+  renderAll();
+  processQueue(false);
+}
+
+// ====== Excluir dados da conta (com confirmação forte) ======
+async function deleteMyData(){
+  if(!requireLogin()) return;
+  var confirmText = document.getElementById('deleteConfirm').value.trim().toUpperCase();
+  if(confirmText !== 'EXCLUIR'){
+    setMsg('deleteMsg', 'Para confirmar, digite EXCLUIR no campo acima. Nada foi apagado.', 'error');
+    document.getElementById('deleteConfirm').focus();
+    return;
+  }
+  if(!sb || !navigator.onLine){
+    setMsg('deleteMsg', 'Para excluir os dados da nuvem precisa de internet. Tente de novo quando o sinal voltar; nada foi apagado.', 'error');
+    return;
+  }
+  var btn = document.getElementById('deleteDataBtn');
+  btn.disabled = true; btn.textContent = 'Excluindo…';
+  setMsg('deleteMsg', 'Excluindo seus dados da nuvem…', '');
+  try{
+    var uid = currentUser.id;
+    var tables = ['rotas','abastecimentos','configuracoes'];
+    for(var i=0;i<tables.length;i++){
+      var r = await sb.from(tables[i]).delete().eq('user_id', uid);
+      if(r.error) throw r.error;
+    }
+    ['cr2_cache_','cr2_queue_','cr2_trash_','cr2_snapshot_','cr2_last_sync_','cr2_last_backup_',
+     'cr2_draft_rota_','cr2_draft_abast_','cr2_draft_config_'].forEach(function(p){ lsDel(p + uid); });
+    lsDel('cr2_last_user');
+    document.getElementById('deleteConfirm').value = '';
+    await signOut();
+    lockApp('Seus dados foram excluídos da nuvem e deste aparelho, e a sessão foi encerrada. A conta de login ficou vazia; para removê-la de vez, é preciso apagar pelo painel do serviço de nuvem.', 'ok', false, true);
+  }catch(e){
+    logError('excluir dados', e);
+    setMsg('deleteMsg', humanizeError(e, 'Não foi possível excluir agora') + ' Nada foi apagado por esta tentativa; confira sua internet e tente de novo.', 'error');
+  }finally{
+    btn.disabled = false; btn.textContent = 'Excluir meus dados e sair';
   }
 }
+
+// ====== Diagnóstico local, sem dados sensíveis ======
+function diagnosticText(){
+  var errors = lsGet('cr2_errors', []);
+  var lines = [
+    'Diagnóstico — Controle de Rotas e abastecimento',
+    'Versão do app: ' + APP_VERSION,
+    'Gerado em: ' + fmtDateTimeBR(nowISO()),
+    'Internet agora: ' + (navigator.onLine ? 'sim' : 'não'),
+    'Lançamentos neste aparelho: ' + state.rotas.length + ' rota(s), ' + state.abastecimentos.length + ' abastecimento(s)',
+    'Pendentes de sincronização: ' + queue.length,
+    'Última sincronização: ' + (lastSyncAt ? fmtDateTimeBR(lastSyncAt) : 'ainda nenhuma nesta sessão'),
+    'Aparelho/navegador: ' + sanitizeForLog(navigator.userAgent || ''),
+    'Erros recentes (' + errors.length + '):'
+  ];
+  if(!errors.length) lines.push('- nenhum erro registrado');
+  errors.slice(0,15).forEach(function(e){
+    lines.push('- ' + fmtDateTimeBR(e.ts) + ' • ' + e.contexto + ': ' + e.erro);
+  });
+  return lines.join('\n');
+}
+function renderDiag(){
+  var list = document.getElementById('diagList');
+  if(!list) return;
+  var errors = lsGet('cr2_errors', []);
+  var items = [
+    'Versão ' + APP_VERSION + ' • ' + (navigator.onLine ? 'com internet' : 'sem internet') +
+      ' • ' + queue.length + ' pendente(s) de sincronização',
+    'Última sincronização: ' + (lastSyncAt ? fmtDateTimeBR(lastSyncAt) : 'ainda nenhuma')
+  ];
+  if(errors.length) items.push('Erros recentes: ' + errors.slice(0,5).map(function(e){
+    return fmtDateTimeBR(e.ts) + ' (' + e.contexto + ')';
+  }).join('; '));
+  else items.push('Nenhum erro registrado neste aparelho.');
+  list.innerHTML = items.map(function(i){ return '<li>' + esc(i) + '</li>'; }).join('');
+}
+function copyDiagnostic(){
+  if(!requireLogin()) return;
+  copyText(diagnosticText(), 'diagMsg', 'Diagnóstico copiado. Cole na conversa com quem cuida do app.');
+}
+async function shareDiagnostic(){
+  if(!requireLogin()) return;
+  var text = diagnosticText();
+  if(navigator.share){
+    try{ await navigator.share({ title:'Diagnóstico do Controle de Rotas', text: text }); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  copyText(text, 'diagMsg', 'Compartilhamento não disponível aqui; diagnóstico copiado para você colar onde quiser.');
+}
+function clearErrorLog(){
+  lsDel('cr2_errors');
+  renderDiag();
+  setMsg('diagMsg', 'Registro de erros limpo neste aparelho.', 'ok');
+}
+
+// ====== Verificação automática das contas e das proteções ======
+function runSelfTests(){
+  var results = [];
+  function check(nome, ok){ results.push({ nome: nome, ok: !!ok }); }
+  var rota = { data:'2026-12-21', origem:'Casa', destino:'SMTT', odometro_inicial:63777, odometro_final:63846 };
+  check('Km da rota (63.846 − 63.777 = 69 km)', routeKm(rota) === 69);
+  var ab = { data:'2026-12-21', litros:50.081, valor_litro:6.89 };
+  check('Total do abastecimento (50,081 L × R$ 6,89 = R$ 345,06)', Math.abs(fuelTotal(ab) - 345.06) < 0.005);
+  var st = computeStats([rota], [ab], 1500, '2026-12');
+  check('Saldo do adiantamento (R$ 1.500,00 − R$ 345,06 = R$ 1.154,94)', Math.abs(st.saldo - 1154.94) < 0.005);
+  check('Consumo (69 km ÷ 50,081 L ≈ 1,4 km/L neste exemplo)', st.consumo && Math.abs(st.consumo - 69/50.081) < 0.001);
+  var ops = dedupeQueueOps([
+    { type:'upsert', table:'rotas', id:'a', payload:{ v:1 } },
+    { type:'upsert', table:'rotas', id:'a', payload:{ v:2 } },
+    { type:'upsert', table:'rotas', id:'b', payload:{ v:3 } },
+    { type:'delete', table:'rotas', id:'b' }
+  ]);
+  check('Fila offline sem duplicar (mesmo registro entra uma vez, vale a última versão)',
+    ops.length === 3 && ops.filter(function(o){ return o.id==='a'; })[0].payload.v === 2);
+  var lista = [{ id:'1', data:'2026-12-20' }, { id:'2', data:'2026-12-21' }];
+  var semUm = applyTrash(lista, '1');
+  var restaurada = restoreTrashRecord(semUm, lista[0]);
+  check('Desfazer exclusão devolve o lançamento à lista', semUm.length === 1 && restaurada.length === 2);
+  var draftKey = 'cr2_selftest_draft';
+  lsSet(draftKey, { rDestino:'SMTT', rOdoFim:'63846' });
+  var draftBack = lsGet(draftKey, null);
+  lsDel(draftKey);
+  check('Rascunho salva e restaura neste aparelho', draftBack && draftBack.rDestino === 'SMTT' && draftBack.rOdoFim === '63846');
+  var filtradas = filterRotasList([
+    { origem:'Casa', destino:'SMTT', motivo:'Vistoria', data:'2026-12-21' },
+    { origem:'Casa', destino:'Terminal', motivo:'Entrega', data:'2026-12-20' }
+  ], { texto:'smtt', motivo:'', de:'2026-12-21', ate:'' });
+  check('Busca e filtro de rotas por texto e período', filtradas.length === 1 && filtradas[0].destino === 'SMTT');
+  var filtradosAb = filterAbastList([
+    { data:'2026-12-21', litros:50.081, valor_litro:6.89, odometro:63846 },
+    { data:'2026-11-10', litros:20, valor_litro:6.5, odometro:63000 }
+  ], { texto:'', mes:'2026-12', de:'', ate:'' });
+  check('Filtro de abastecimentos por mês', filtradosAb.length === 1);
+  var vErro = validateRotaValues({ data:iso, origem:'Casa', destino:'SMTT', ini:63846, fim:63800, iniTxt:'63846', fimTxt:'63800' }, '', false);
+  check('Validação barra odômetro final menor que o inicial', vErro.errors.length > 0);
+  var vAviso = validateRotaValues({ data:iso, origem:'Casa', destino:'SMTT', ini:63000, fim:64500, iniTxt:'63000', fimTxt:'64500' }, '', false);
+  check('Validação avisa salto improvável de km antes de salvar', vAviso.errors.length === 0 && vAviso.warnings.length > 0);
+  var vAb = validateAbastValues({ data:iso, litros:50, valorLitro:6.89, odo:null, odoTxt:'', totalInformado:400 }, null);
+  check('Validação avisa litros × preço diferente do total informado', vAb.warnings.length > 0);
+  check('Erro técnico vira mensagem em português', humanizeError(new Error('permission denied for table rotas'), 'Não foi possível salvar').indexOf('permission denied') === -1);
+  check('Número brasileiro é lido certo (1.500,00 = 1500)', parseBRNumber('1.500,00') === 1500);
+  var passed = results.filter(function(r){ return r.ok; }).length;
+  document.getElementById('testList').innerHTML = results.map(function(r){
+    return '<li><span class="' + (r.ok ? 'test-ok' : 'test-fail') + '">' + (r.ok ? 'Passou' : 'Falhou') + '</span><span>' + esc(r.nome) + '</span></li>';
+  }).join('');
+  setMsg('testMsg', passed + ' de ' + results.length + ' verificações passaram.', passed === results.length ? 'ok' : 'error');
+  if(passed !== results.length) logError('verificação do app', (results.length - passed) + ' verificação(ões) falharam');
+}
+
+// ====== Início ======
+bindDrafts();
 if(SUPABASE_URL && SUPABASE_ANON_KEY){ connectSupabase(); }
 renderAll();
+updateSyncUI();
 </script>
 </body>
 </html>
