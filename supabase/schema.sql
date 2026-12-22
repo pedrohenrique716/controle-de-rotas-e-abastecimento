@@ -79,6 +79,11 @@ drop policy if exists "proprio usuario - abastecimentos" on public.abastecimento
 create policy "proprio usuario - abastecimentos" on public.abastecimentos
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
+-- Permissão de acesso para o usuário logado. Sem isso, o app recebe
+-- "permission denied" ao salvar, mesmo com login e RLS configurados.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.rotas, public.abastecimentos, public.configuracoes to authenticated;
+
 -- ---------- STORAGE: fotos do odômetro e do cupom ----------
 -- Bucket privado; cada usuário só acessa a própria pasta.
 insert into storage.buckets (id, name, public)
